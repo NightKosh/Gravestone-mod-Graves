@@ -36,7 +36,7 @@ public class ModGraveStone {
     public ModGraveStone(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
-        container.registerConfig(ModConfig.Type.COMMON, GSConfigs.SPEC, ModInfo.ID + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, GSConfigs.SPEC, ModInfo.ID + ".toml");
 
         GSTabs.register(eventBus);
         GSItems.register(eventBus);

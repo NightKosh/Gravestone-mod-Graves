@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Spawner;
@@ -306,6 +307,12 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
             this.spawner.setEntityId(type, this.level, random, this.worldPosition);
             this.setChanged();
         }
+    }
+
+    @Override
+    public void setEntityData(TypedEntityData<EntityType<?>> entityData, RandomSource random) {
+        this.getSpawner().setEntityData(entityData, this.level, random, this.worldPosition);
+        this.setChanged();
     }
 
     public BaseSpawner getSpawner() {

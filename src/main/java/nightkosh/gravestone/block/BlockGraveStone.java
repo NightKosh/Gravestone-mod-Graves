@@ -310,12 +310,6 @@ public class BlockGraveStone extends BaseEntityBlock implements SimpleWaterlogge
 
     @Nonnull
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
-
-    @Nonnull
-    @Override
     protected BlockState updateShape(
             BlockState state, @Nonnull LevelReader level, @Nonnull ScheduledTickAccess tickAccess,
             @Nonnull BlockPos pos, @Nonnull Direction direction, @Nonnull BlockPos neighborPos,
