@@ -41,20 +41,20 @@ public class GraveContainerMenu extends AbstractContainerMenu {
         for (int row = 0; row < ROWS_COUNT; row++) {
             for (int column = 0; column < COLUMNS_COUNT; column++) {
                 this.addSlot(new GraveSlot(graveInventory, column + row * COLUMNS_COUNT,
-                        8 + column * SLOT_WIDTH, SLOT_WIDTH + row * SLOT_WIDTH));
+                        8 + column * SLOT_WIDTH, SLOT_WIDTH + row * SLOT_WIDTH, Slot.Section.CONTAINER));
             }
         }
 
         for (int row = 0; row < PLAYER_INVENTORY_ROWS_COUNT; row++) {
             for (int column = 0; column < COLUMNS_COUNT; column++) {
                 this.addSlot(new Slot(playerInventory, column + row * COLUMNS_COUNT + COLUMNS_COUNT,
-                        8 + column * SLOT_WIDTH, 103 + row * SLOT_WIDTH + i));
+                        8 + column * SLOT_WIDTH, 103 + row * SLOT_WIDTH + i, Slot.Section.INVENTORY));
             }
         }
 
         for (int column = 0; column < COLUMNS_COUNT; column++) {
             this.addSlot(new Slot(playerInventory, column,
-                    8 + column * SLOT_WIDTH, 161 + i));
+                    8 + column * SLOT_WIDTH, 161 + i, Slot.Section.INVENTORY));
         }
     }
 

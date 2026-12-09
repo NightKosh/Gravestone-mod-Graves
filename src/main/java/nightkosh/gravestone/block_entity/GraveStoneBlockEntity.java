@@ -1,6 +1,7 @@
 package nightkosh.gravestone.block_entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -140,7 +141,7 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
 
     @Nonnull
     @Override
-    public CompoundTag getUpdateTag(@Nonnull HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(@Nonnull HolderGetter.Provider provider) {
         return this.saveWithoutMetadata(provider);
     }
 

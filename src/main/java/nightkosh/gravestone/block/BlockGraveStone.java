@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -90,7 +91,7 @@ public class BlockGraveStone extends BaseEntityBlock implements SimpleWaterlogge
     public BlockGraveStone(EnumGraveType graveType, EnumGraveMaterial material, ResourceKey id) {
         super(BlockBehaviour.Properties.of()
                 .setId(id)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .strength(0.5F)
                 .explosionResistance(Float.MAX_VALUE)
                 .requiresCorrectToolForDrops()
@@ -324,7 +325,7 @@ public class BlockGraveStone extends BaseEntityBlock implements SimpleWaterlogge
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ?
-                Fluids.WATER.getSource(false) :
+                Fluids.WATER.getSource() :
                 super.getFluidState(state);
     }
 

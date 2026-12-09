@@ -14,8 +14,8 @@ import javax.annotation.Nonnull;
  */
 public class GraveSlot extends Slot {
 
-    public GraveSlot(Container container, int slotNum, int xPos, int yPos) {
-        super(container, slotNum, xPos, yPos);
+    public GraveSlot(Container container, int slotNum, int xPos, int yPos, Slot.Section section) {
+        super(container, slotNum, xPos, yPos, section);
     }
 
     @Override

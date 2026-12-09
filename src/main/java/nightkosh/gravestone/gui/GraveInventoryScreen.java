@@ -1,8 +1,8 @@
 package nightkosh.gravestone.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,22 +26,16 @@ public class GraveInventoryScreen extends AbstractContainerScreen<GraveContainer
     }
 
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                 this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight,
                 TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    @Override
-    protected void extractLabels(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
     }
 
 }

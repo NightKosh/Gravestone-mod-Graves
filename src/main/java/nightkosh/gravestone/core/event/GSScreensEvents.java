@@ -1,12 +1,15 @@
 package nightkosh.gravestone.core.event;
 
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import nightkosh.gravestone.api.ModInfo;
 import nightkosh.gravestone.core.GSMenus;
 import nightkosh.gravestone.gui.GraveInventoryScreen;
+import nightkosh.gravestone.gui.container.GraveContainerMenu;
 
 /**
  * GraveStone mod
@@ -18,8 +21,13 @@ import nightkosh.gravestone.gui.GraveInventoryScreen;
 public class GSScreensEvents {
 
     @SubscribeEvent
-    public static void clientSetup(RegisterMenuScreensEvent event) {
-        event.register(GSMenus.GRAVE.get(), GraveInventoryScreen::new);
+    public static void clientSetup(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, helper -> {
+            helper.register(
+                    GSMenus.GRAVE.getId(),
+                    (MenuScreens.ScreenConstructor< GraveContainerMenu, GraveInventoryScreen>) GraveInventoryScreen::new
+            );
+        });
     }
 
 }
