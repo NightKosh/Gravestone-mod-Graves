@@ -190,7 +190,7 @@ public class BlockGraveStone extends BaseEntityBlock implements SimpleWaterlogge
 
                     AdvancementsHelper.giveAdvancement(player, level, GSAdvancements.TOMB_RAIDER);
                     if (grave.canBeLooted(player)) {
-                        player.openMenu(grave, pos);
+                        player.openMenu(grave);
                         GRAVE_LOGGER.info("{} open grave inventory at {}", player.getScoreboardName(), pos.toShortString());
                         GraveStoneHelper.replaceGround(level, pos.below());
                         return InteractionResult.SUCCESS;

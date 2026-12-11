@@ -28,7 +28,7 @@ public final class GSBackups {
     }
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ModInfo.ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
 
     public static final Supplier<AttachmentType<Backups>> BACKUPS =
             ATTACHMENT_TYPES.register("backups", () ->
