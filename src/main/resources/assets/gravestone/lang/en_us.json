@@ -13,7 +13,7 @@
   "block.gravestone.horse_grave_stone": "Horse Gravestone",
   "block.gravestone.villager_grave_stone": "Villager Gravestone",
 
-  "item.grave.age": "Had lived",
+  "item.grave.age": "Lived",
   "item.grave.days": "days",
 
   "grave.cant_be_looted": "You can't loot this grave!",
@@ -32,7 +32,7 @@
   "advancement.gravestone.last_words": "Last Words",
   "advancement.gravestone.last_words.desc": "Engrave a message on a grave.",
   "advancement.gravestone.faithful_to_the_end": "Faithful to the End",
-  "advancement.gravestone.faithful_to_the_end.desc": "Good Boy Never Forgotten.",
+  "advancement.gravestone.faithful_to_the_end.desc": "A Good Boy, Never Forgotten.",
   "advancement.gravestone.dead_men_trade_no_emeralds": "Dead Men Trade No Emeralds",
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "This villager won't restock anymore.",
   "advancement.gravestone.tomb_raider": "Tomb Raider",

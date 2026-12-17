@@ -13,19 +13,19 @@
   "block.gravestone.horse_grave_stone": "Lápide de cavalo",
   "block.gravestone.villager_grave_stone": "Lápide de aldeão",
 
-  "item.grave.age": "Havia vivido",
+  "item.grave.age": "Viveu",
   "item.grave.days": "dias",
 
   "grave.cant_be_looted": "Você não pode saquear este túmulo!",
 
-  "gravestone.material.title": "Feito de",
+  "gravestone.material.title": "Material:",
 
   "gui.gravestone.take_all": "Pegar tudo",
   "gui.gravestone.chisel.title" : "Digite o novo epitáfio",
 
   "enchantment.gravestone.soulbound": "Vínculo da alma",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Pressione F para prestar homenagem",
   "advancement.gravestone.press_f.desc": "Coloque uma flor sobre um túmulo.",
   "advancement.gravestone.proper_burial": "Um enterro digno",
   "advancement.gravestone.proper_burial.desc": "Coloque um túmulo.",
@@ -37,7 +37,7 @@
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Este aldeão nunca mais vai repor o estoque.",
   "advancement.gravestone.tomb_raider": "Saqueador de túmulos",
   "advancement.gravestone.tomb_raider.desc": "Recupere itens de um túmulo com uma pá.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Está tudo bem",
   "advancement.gravestone.this_is_fine.desc": "Tudo bem, vai ficar tudo bem. Até na lava.",
   "advancement.gravestone.void_insurance": "Seguro contra o vazio",
   "advancement.gravestone.void_insurance.desc": "Até o vazio deixa algo para trás.",

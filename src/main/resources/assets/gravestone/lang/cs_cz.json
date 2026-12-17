@@ -18,14 +18,14 @@
 
   "grave.cant_be_looted": "Nemůžeš vykrást tento hrob!",
 
-  "gravestone.material.title": "Materiál",
+  "gravestone.material.title": "Materiál:",
 
   "gui.gravestone.take_all": "Vzít vše",
   "gui.gravestone.chisel.title" : "Zadej nový nápis na náhrobek",
 
   "enchantment.gravestone.soulbound": "Pouto duše",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Stiskni F a vzdej čest",
   "advancement.gravestone.press_f.desc": "Polož květinu na hrob.",
   "advancement.gravestone.proper_burial": "Důstojný pohřeb",
   "advancement.gravestone.proper_burial.desc": "Umísti hrob.",
@@ -37,7 +37,7 @@
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Tenhle vesničan už zásoby nedoplní.",
   "advancement.gravestone.tomb_raider": "Vykradač hrobů",
   "advancement.gravestone.tomb_raider.desc": "Vyzvedni věci z hrobu pomocí lopaty.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Všechno je v pořádku",
   "advancement.gravestone.this_is_fine.desc": "Všechno je v pořádku, všechno dobře dopadne. I v lávě.",
   "advancement.gravestone.void_insurance": "Pojištění proti prázdnotě",
   "advancement.gravestone.void_insurance.desc": "I prázdnota po sobě něco zanechá.",

@@ -18,14 +18,14 @@
 
   "grave.cant_be_looted": "¡No puedes saquear esta tumba!",
 
-  "gravestone.material.title": "Hecho de",
+  "gravestone.material.title": "Material:",
 
-  "gui.gravestone.take_all": "Tomar todo",
+  "gui.gravestone.take_all": "Coger todo",
   "gui.gravestone.chisel.title" : "Escribe el nuevo epitafio",
 
   "enchantment.gravestone.soulbound": "Vínculo del alma",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Pulsa F para presentar tus respetos",
   "advancement.gravestone.press_f.desc": "Coloca una flor sobre una tumba.",
   "advancement.gravestone.proper_burial": "Un entierro digno",
   "advancement.gravestone.proper_burial.desc": "Coloca una tumba.",
@@ -37,7 +37,7 @@
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Este aldeano ya no repondrá sus existencias.",
   "advancement.gravestone.tomb_raider": "Saqueador de tumbas",
   "advancement.gravestone.tomb_raider.desc": "Recupera objetos de una tumba con una pala.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Todo va bien",
   "advancement.gravestone.this_is_fine.desc": "Todo está bien, todo saldrá bien. Incluso en la lava.",
   "advancement.gravestone.void_insurance": "Seguro contra el vacío",
   "advancement.gravestone.void_insurance.desc": "Hasta el vacío deja algo atrás.",

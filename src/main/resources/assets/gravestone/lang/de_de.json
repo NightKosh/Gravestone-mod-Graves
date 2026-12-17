@@ -18,14 +18,14 @@
 
   "grave.cant_be_looted": "Du kannst dieses Grab nicht plündern!",
 
-  "gravestone.material.title": "Besteht aus",
+  "gravestone.material.title": "Material:",
 
   "gui.gravestone.take_all": "Alles nehmen",
   "gui.gravestone.chisel.title" : "Neue Grabinschrift eingeben",
 
   "enchantment.gravestone.soulbound": "Seelenbindung",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Drücke F, um Respekt zu zollen",
   "advancement.gravestone.press_f.desc": "Lege eine Blume auf ein Grab.",
   "advancement.gravestone.proper_burial": "Ein würdiges Begräbnis",
   "advancement.gravestone.proper_burial.desc": "Lege ein Grab an.",
@@ -37,7 +37,7 @@
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Dieser Dorfbewohner füllt seine Vorräte nie wieder auf.",
   "advancement.gravestone.tomb_raider": "Grabräuber",
   "advancement.gravestone.tomb_raider.desc": "Hole mit einer Schaufel Gegenstände aus einem Grab.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Alles bestens",
   "advancement.gravestone.this_is_fine.desc": "Alles in Ordnung, alles wird gut. Selbst in Lava.",
   "advancement.gravestone.void_insurance": "Versicherung gegen die Leere",
   "advancement.gravestone.void_insurance.desc": "Selbst die Leere lässt etwas zurück.",

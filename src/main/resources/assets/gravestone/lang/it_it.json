@@ -18,14 +18,14 @@
 
   "grave.cant_be_looted": "Non puoi saccheggiare questa tomba!",
 
-  "gravestone.material.title": "Materiale",
+  "gravestone.material.title": "Materiale:",
 
   "gui.gravestone.take_all": "Prendi tutto",
   "gui.gravestone.chisel.title" : "Inserisci il nuovo epitaffio",
 
   "enchantment.gravestone.soulbound": "Legame dell’anima",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Premi F per rendere omaggio",
   "advancement.gravestone.press_f.desc": "Posa un fiore su una tomba.",
   "advancement.gravestone.proper_burial": "Una degna sepoltura",
   "advancement.gravestone.proper_burial.desc": "Piazza una tomba.",
@@ -35,9 +35,9 @@
   "advancement.gravestone.faithful_to_the_end.desc": "Un amico fedele non si dimentica mai.",
   "advancement.gravestone.dead_men_trade_no_emeralds": "I morti non commerciano in smeraldi",
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Questo villico non farà più rifornimento.",
-  "advancement.gravestone.tomb_raider": "Predatore di tombe",
+  "advancement.gravestone.tomb_raider": "Saccheggiatore di tombe",
   "advancement.gravestone.tomb_raider.desc": "Recupera gli oggetti da una tomba con una pala.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Va tutto bene",
   "advancement.gravestone.this_is_fine.desc": "Va tutto bene, andrà tutto bene. Anche nella lava.",
   "advancement.gravestone.void_insurance": "Assicurazione contro il vuoto",
   "advancement.gravestone.void_insurance.desc": "Persino il vuoto lascia qualcosa dietro di sé.",

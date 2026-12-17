@@ -18,14 +18,14 @@
 
   "grave.cant_be_looted": "Vous ne pouvez pas piller cette tombe !",
 
-  "gravestone.material.title": "Fait de",
+  "gravestone.material.title": "Matériau :",
 
   "gui.gravestone.take_all": "Tout prendre",
   "gui.gravestone.chisel.title" : "Saisissez la nouvelle épitaphe",
 
   "enchantment.gravestone.soulbound": "Lien de l’âme",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Appuyez sur F pour rendre hommage",
   "advancement.gravestone.press_f.desc": "Déposez une fleur sur une tombe.",
   "advancement.gravestone.proper_burial": "Des funérailles dignes",
   "advancement.gravestone.proper_burial.desc": "Placez une tombe.",
@@ -33,11 +33,11 @@
   "advancement.gravestone.last_words.desc": "Gravez un message sur une pierre tombale.",
   "advancement.gravestone.faithful_to_the_end": "Fidèle jusqu’au bout",
   "advancement.gravestone.faithful_to_the_end.desc": "On n’oublie jamais un ami fidèle.",
-  "advancement.gravestone.dead_men_trade_no_emeralds": "Les morts ne commercent plus avec des émeraudes",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Les morts ne négocient plus d’émeraudes",
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Ce villageois ne renouvellera plus son stock.",
   "advancement.gravestone.tomb_raider": "Pilleur de tombes",
   "advancement.gravestone.tomb_raider.desc": "Récupérez des objets dans une tombe avec une pelle.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Tout va bien",
   "advancement.gravestone.this_is_fine.desc": "Tout va bien, tout ira bien. Même dans la lave.",
   "advancement.gravestone.void_insurance": "Assurance contre le vide",
   "advancement.gravestone.void_insurance.desc": "Même le vide laisse quelque chose derrière lui.",

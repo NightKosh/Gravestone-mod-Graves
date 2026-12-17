@@ -13,19 +13,19 @@
   "block.gravestone.horse_grave_stone": "Надгробок коня",
   "block.gravestone.villager_grave_stone": "Надгробок селянина",
 
-  "item.grave.age": "Прожив",
-  "item.grave.days": "днів",
+  "item.grave.age": "Вік:",
+  "item.grave.days": "дн.",
 
   "grave.cant_be_looted": "Ви не можете розграбувати цю могилу!",
 
-  "gravestone.material.title": "Зроблений з",
+  "gravestone.material.title": "Матеріал:",
 
   "gui.gravestone.take_all": "Забрати все",
   "gui.gravestone.chisel.title" : "Введіть новий напис на надгробку",
 
   "enchantment.gravestone.soulbound": "Зв’язок із душею",
 
-  "advancement.gravestone.press_f": "Press F to pay respect",
+  "advancement.gravestone.press_f": "Натисніть F, щоб ушанувати пам’ять",
   "advancement.gravestone.press_f.desc": "Покладіть квітку на могилу.",
   "advancement.gravestone.proper_burial": "Гідний похорон",
   "advancement.gravestone.proper_burial.desc": "Установіть надгробок.",
@@ -37,7 +37,7 @@
   "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Цей селянин більше не поповнить запаси.",
   "advancement.gravestone.tomb_raider": "Розкрадач могил",
   "advancement.gravestone.tomb_raider.desc": "Заберіть речі з могили за допомогою лопати.",
-  "advancement.gravestone.this_is_fine": "This Is Fine",
+  "advancement.gravestone.this_is_fine": "Усе гаразд",
   "advancement.gravestone.this_is_fine.desc": "Усе гаразд, усе буде добре. Навіть у лаві.",
   "advancement.gravestone.void_insurance": "Страхування від порожнечі",
   "advancement.gravestone.void_insurance.desc": "Навіть порожнеча дещо залишає по собі.",
