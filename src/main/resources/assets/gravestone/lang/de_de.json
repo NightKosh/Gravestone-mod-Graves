@@ -1,5 +1,5 @@
 {
-  "itemGroup.gravestone": "Gravestones",
+  "itemGroup.gravestone": "Grabsteine",
 
   "item.gravestone.chisel": "Grabsteinmeißel",
 
@@ -8,40 +8,40 @@
   "block.gravestone.obelisk": "Obelisk",
   "block.gravestone.celtic_cross": "Keltenkreuz",
   "block.gravestone.grave_plate": "Grabplatte",
-  "block.gravestone.dog_grave_stone": "Hundestatue",
-  "block.gravestone.cat_grave_stone": "Katzenstatue",
-  "block.gravestone.horse_grave_stone": "Pferdestatue",
-  "block.gravestone.villager_grave_stone": "Dorfbewohner-Statue",
+  "block.gravestone.dog_grave_stone": "Grabstein für einen Hund",
+  "block.gravestone.cat_grave_stone": "Grabstein für eine Katze",
+  "block.gravestone.horse_grave_stone": "Grabstein für ein Pferd",
+  "block.gravestone.villager_grave_stone": "Grabstein für einen Dorfbewohner",
 
   "item.grave.age": "Lebte",
   "item.grave.days": "Tage",
 
-  "grave.cant_be_looted": "Du kannst dieses Grab nicht looten!",
+  "grave.cant_be_looted": "Du kannst dieses Grab nicht plündern!",
 
   "gravestone.material.title": "Besteht aus",
 
   "gui.gravestone.take_all": "Alles nehmen",
-  "gui.gravestone.chisel.title" : "Enter new gravestone text:",
+  "gui.gravestone.chisel.title" : "Neue Grabinschrift eingeben",
 
-  "enchantment.gravestone.soulbound": "Soulbound",
+  "enchantment.gravestone.soulbound": "Seelenbindung",
 
   "advancement.gravestone.press_f": "Press F to pay respect",
-  "advancement.gravestone.press_f.desc": "Place a flower on a grave.",
-  "advancement.gravestone.proper_burial": "Proper Burial",
-  "advancement.gravestone.proper_burial.desc": "Place a grave.",
-  "advancement.gravestone.last_words": "Last Words",
-  "advancement.gravestone.last_words.desc": "Engrave a message on a grave.",
-  "advancement.gravestone.faithful_to_the_end": "Faithful to the End",
-  "advancement.gravestone.faithful_to_the_end.desc": "Good Boy Never Forgotten.",
-  "advancement.gravestone.dead_men_trade_no_emeralds": "Dead Men Trade No Emeralds",
-  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "This villager won't restock anymore.",
-  "advancement.gravestone.tomb_raider": "Tomb Raider",
-  "advancement.gravestone.tomb_raider.desc": "Retrieve items from a grave with a shovel.",
+  "advancement.gravestone.press_f.desc": "Lege eine Blume auf ein Grab.",
+  "advancement.gravestone.proper_burial": "Ein würdiges Begräbnis",
+  "advancement.gravestone.proper_burial.desc": "Lege ein Grab an.",
+  "advancement.gravestone.last_words": "Letzte Worte",
+  "advancement.gravestone.last_words.desc": "Meißle eine Inschrift in einen Grabstein.",
+  "advancement.gravestone.faithful_to_the_end": "Treu bis zum Ende",
+  "advancement.gravestone.faithful_to_the_end.desc": "Ein treuer Freund bleibt unvergessen.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Tote handeln nicht mit Smaragden",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Dieser Dorfbewohner füllt seine Vorräte nie wieder auf.",
+  "advancement.gravestone.tomb_raider": "Grabräuber",
+  "advancement.gravestone.tomb_raider.desc": "Hole mit einer Schaufel Gegenstände aus einem Grab.",
   "advancement.gravestone.this_is_fine": "This Is Fine",
-  "advancement.gravestone.this_is_fine.desc": "That's okay, things are going to be okay. Even in lava.",
-  "advancement.gravestone.void_insurance": "Void Insurance",
-  "advancement.gravestone.void_insurance.desc": "Even the void leaves something behind.",
-  "advancement.gravestone.soulbound": "Soulbound",
-  "advancement.gravestone.soulbound.desc": "Some things stay with you beyond death."
+  "advancement.gravestone.this_is_fine.desc": "Alles in Ordnung, alles wird gut. Selbst in Lava.",
+  "advancement.gravestone.void_insurance": "Versicherung gegen die Leere",
+  "advancement.gravestone.void_insurance.desc": "Selbst die Leere lässt etwas zurück.",
+  "advancement.gravestone.soulbound": "Seelenbindung",
+  "advancement.gravestone.soulbound.desc": "Manche Dinge bleiben dir auch nach dem Tod erhalten."
 }
 
