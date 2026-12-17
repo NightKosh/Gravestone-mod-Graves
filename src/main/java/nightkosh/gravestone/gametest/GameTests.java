@@ -67,7 +67,13 @@ public final class GameTests {
             Map.entry("protection/creative", GraveProtectionTests::creative),
             Map.entry("protection/disabled", GraveProtectionTests::disabled),
             Map.entry("protection/unowned", GraveProtectionTests::unowned),
-            Map.entry("protection/empty", GraveProtectionTests::empty));
+            Map.entry("protection/empty", GraveProtectionTests::empty),
+            Map.entry("destruction/contents", GraveDestructionTests::contents),
+            Map.entry("destruction/grave_item", GraveDestructionTests::graveItem),
+            Map.entry("destruction/flower", GraveDestructionTests::flower),
+            Map.entry("destruction/explosion", GraveDestructionTests::explosion),
+            Map.entry("destruction/auto_removal", GraveDestructionTests::autoRemoval),
+            Map.entry("destruction/support", GraveDestructionTests::support));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
