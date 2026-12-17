@@ -47,7 +47,15 @@ public final class GameTests {
             Map.entry("generation/disabled", GraveGenerationTests::disabled),
             Map.entry("generation/keep_inventory", GraveGenerationTests::keepInventory),
             Map.entry("generation/gold", GraveGenerationTests::gold),
-            Map.entry("generation/diamond", GraveGenerationTests::diamond));
+            Map.entry("generation/diamond", GraveGenerationTests::diamond),
+            Map.entry("placement/water", GravePlacementTests::water),
+            Map.entry("placement/lava", GravePlacementTests::lava),
+            Map.entry("placement/lava_disabled", GravePlacementTests::lavaDisabled),
+            Map.entry("placement/buried", GravePlacementTests::buried),
+            Map.entry("placement/neighbor", GravePlacementTests::neighbor),
+            Map.entry("placement/falling", GravePlacementTests::falling),
+            Map.entry("placement/void", GravePlacementTests::voidDeath),
+            Map.entry("placement/height_limit", GravePlacementTests::heightLimit));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
