@@ -55,7 +55,13 @@ public final class GameTests {
             Map.entry("placement/neighbor", GravePlacementTests::neighbor),
             Map.entry("placement/falling", GravePlacementTests::falling),
             Map.entry("placement/void", GravePlacementTests::voidDeath),
-            Map.entry("placement/height_limit", GravePlacementTests::heightLimit));
+            Map.entry("placement/height_limit", GravePlacementTests::heightLimit),
+            Map.entry("soulbound/compatibility", SoulboundTests::compatibility),
+            Map.entry("soulbound/mixed_loot", SoulboundTests::mixedLoot),
+            Map.entry("soulbound/equipment", SoulboundTests::equipment),
+            Map.entry("soulbound/graves_disabled", SoulboundTests::gravesDisabled),
+            Map.entry("soulbound/respawn", SoulboundTests::respawn),
+            Map.entry("soulbound/non_death_clone", SoulboundTests::nonDeathClone));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
