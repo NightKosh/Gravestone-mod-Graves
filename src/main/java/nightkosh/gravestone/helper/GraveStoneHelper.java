@@ -58,51 +58,6 @@ public class GraveStoneHelper {
         return false;
     }
 
-    public static class RestrictedArea {
-        private final int dimensionId;
-        private final BlockPos firstPoint;
-        private final BlockPos lastPoint;
-
-        public RestrictedArea(int startX, int startY, int startZ, int endX, int endY, int endZ) {
-            this(0, startX, startY, startZ, endX, endY, endZ);
-        }
-
-        public RestrictedArea(int dimensionId, int startX, int startY, int startZ, int endX, int endY, int endZ) {
-            this.dimensionId = dimensionId;
-            this.firstPoint = new BlockPos(startX, startY, startZ);
-            this.lastPoint = new BlockPos(endX, endY, endZ);
-        }
-
-        public boolean isInArea(Level level, BlockPos pos) {
-            return false &&//TODO level.provider.getDimension() == dimensionId &&
-                    pos.getX() >= firstPoint.getX() && pos.getX() <= lastPoint.getX() &&
-                            pos.getY() >= firstPoint.getY() && pos.getY() <= lastPoint.getY() &&
-                            pos.getZ() >= firstPoint.getZ() && pos.getZ() <= lastPoint.getZ();
-        }
-
-        public static RestrictedArea getFromString(String area) {
-            String[] coordinates = area.split(",");
-            if (coordinates.length == 7) {
-                try {
-                    return new GraveStoneHelper.RestrictedArea(
-                            Integer.parseInt(coordinates[0]),
-                            Integer.parseInt(coordinates[1]), Integer.parseInt(coordinates[2]), Integer.parseInt(coordinates[3]),
-                            Integer.parseInt(coordinates[4]), Integer.parseInt(coordinates[5]), Integer.parseInt(coordinates[6]));
-                } catch (NumberFormatException e) {
-                    e.printStackTrace();
-                }
-            } else if (coordinates.length == 6) {
-                try {
-                    return new GraveStoneHelper.RestrictedArea(
-                            Integer.parseInt(coordinates[0]), Integer.parseInt(coordinates[1]), Integer.parseInt(coordinates[2]),
-                            Integer.parseInt(coordinates[3]), Integer.parseInt(coordinates[4]), Integer.parseInt(coordinates[5]));
-                } catch (NumberFormatException e) {
-                    e.printStackTrace();
-                }
-            }
-            return null;
-        }
-    }
 
     /**
      * Get grave block as item block

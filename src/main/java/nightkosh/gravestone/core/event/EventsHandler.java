@@ -90,8 +90,10 @@ public class EventsHandler {
                         AdvancementsHelper.giveAdvancement(player, player.level(), GSAdvancements.VOID_INSURANCE);
                     }
                     GraveGenerationHelper.createPlayerGrave(player, event.getDrops(), event.getSource(), MobHandler.getAndRemoveSpawnTime(player));
-                } else if (GSConfigs.DEBUG_MODE.get()) {
-                    LOGGER.info("Player {} grave generation cancelled in blacklisted dimension", player.getScoreboardName());
+                } else {
+                    LOGGER.info("Grave generation for {} cancelled by PlayerGravesDimensionalBlackList in {} at {}",
+                            player.getScoreboardName(), player.level().dimension().identifier(), player.blockPosition().toShortString());
+                    return;
                 }
             } else if (GSConfigs.GENERATE_VILLAGER_GRAVES.get() && event.getEntity() instanceof Villager villager) {
                 for (var villagerDeathHandler : APIGraveGeneration.VILLAGER_DEATH_HANDLERS) {

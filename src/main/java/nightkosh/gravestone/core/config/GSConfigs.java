@@ -1,9 +1,6 @@
 package nightkosh.gravestone.core.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
-import nightkosh.gravestone.helper.GraveStoneHelper;
-
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -33,7 +30,7 @@ public class GSConfigs {
 
     public static ModConfigSpec.ConfigValue<List<? extends String>> PLAYER_GRAVES_DIMENSIONAL_BLACKLIST;
 
-    public static List<GraveStoneHelper.RestrictedArea> restrictGraveGenerationInArea;
+    public static ModConfigSpec.ConfigValue<String> RESTRICT_GRAVE_GENERATION_IN_AREA;
 
     public static ModConfigSpec.ConfigValue<Boolean> DEBUG_MODE;
 
@@ -55,19 +52,13 @@ public class GSConfigs {
         GRAVE_ITEMS_COUNT = BUILDER.comment("This value is amount of items which should be saved in percents. It should be in range of 0 an 100!")
                 .defineInRange("AmountOfSavedItems", 100, 0, 100);
 
-        //TODO
-//        Property restrictGraveGenerationInAreaProperty = config.get(CATEGORY_GRAVES, "RestrictGraveGenerationInArea", "");
-//        restrictGraveGenerationInAreaProperty.setComment("List of coordinates in which graves generation must be disabled. \"dimension_id,start_x,start_y,start_z,end_x,end_y,end_z;\". Dimension id is optional - it will be set to 0 by default.");
-//        String ar = restrictGraveGenerationInAreaProperty.getString();
-//        String[] areas = ar.split(";");
-        restrictGraveGenerationInArea = new ArrayList<>();//(areas.length);
-//        for (String area : areas) {
-//            GraveStoneHelper.RestrictedArea restrictedArea = GraveStoneHelper.RestrictedArea.getFromString(area);
-//            if (restrictedArea != null) {
-//                restrictGraveGenerationInArea.add(restrictedArea);
-//            }
-//        }
-//
+        RESTRICT_GRAVE_GENERATION_IN_AREA = BUILDER
+                .comment("Disable grave generation for deaths inside these areas (inclusive corners).",
+                        "Separate areas with semicolons. Every area requires a dimension, including the Overworld.",
+                        "Format: namespace:path,x1,y1,z1,x2,y2,z2",
+                        "Example: minecraft:overworld,-10,-64,-10,10,320,10;minecraft:the_nether,0,0,0,20,127,20")
+                .define("RestrictGraveGenerationInArea", "");
+
         PLAYER_GRAVES_DIMENSIONAL_BLACKLIST = BUILDER
                 .comment("List of dimensions where player graves should not be created",
                         "Format: \"namespace:path\" (example: minecraft:the_nether)")
