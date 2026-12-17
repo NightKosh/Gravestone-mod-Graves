@@ -109,8 +109,11 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 try {
                     var modItems = additionalItems.addItems(player, damageSource);
                     if (modItems != null && !modItems.isEmpty()) {
-                        //TODO dev logs
                         items.addAll(modItems);
+                        if (GSConfigs.DEBUG_MODE.get()) {
+                            LOGGER.info("{} added {} stacks to the grave of {}",
+                                    additionalItems.getClass().getName(), modItems.size(), player.getScoreboardName());
+                        }
                     }
                 } catch (Exception e) {
                     LOGGER.error("Compatibility error occurred in additionalItems.addItems", e);
@@ -120,8 +123,12 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             // remove some items by other mods
             for (var additionalItems : APIGraveGeneration.PLAYER_ITEMS) {
                 try {
-                    //TODO dev logs
+                    int stacksBefore = items.size();
                     additionalItems.getItems(player, damageSource, items);
+                    if (GSConfigs.DEBUG_MODE.get()) {
+                        LOGGER.info("{} processed grave items for {}: {} stacks before, {} after",
+                                additionalItems.getClass().getName(), player.getScoreboardName(), stacksBefore, items.size());
+                    }
                 } catch (Exception e) {
                     LOGGER.error("Compatibility error occurred in additionalItems.getItems", e);
                 }
