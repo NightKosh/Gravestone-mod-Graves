@@ -72,31 +72,25 @@ public class GraveContainerMenu extends AbstractContainerMenu {
     @Nonnull
     @Override
     public ItemStack quickMoveStack(@Nonnull Player player, int slot) {
-        var stack = ItemStack.EMPTY;
-
-        var stackInSlot = graveInventory.getItem(slot);
-        stack = stackInSlot.copy();
-
-        if (slot < graveInventory.getSizeInventoryForGui()) {
-            if (!this.moveItemStackTo(stackInSlot,
-                    graveInventory.getSizeInventoryForGui(),
-                    36 + graveInventory.getSizeInventoryForGui(),
-                    true)) {
-                return ItemStack.EMPTY;
-            }
-        } else {
+        int playerStart = ROWS_COUNT * COLUMNS_COUNT;
+        if (slot < 0 || slot >= playerStart) {
             return ItemStack.EMPTY;
         }
 
-        if (stackInSlot.getCount() == 0) {
-            graveInventory.removeItemNoUpdate(slot);
-        }
-
-        if (stackInSlot.getCount() == stack.getCount()) {
+        var stack = graveInventory.getItem(slot);
+        if (stack.isEmpty()) {
             return ItemStack.EMPTY;
         }
 
-        return stack;
+        // Keep the original intact so removeItem can compact the grave after a full transfer.
+        var remaining = stack.copy();
+        if (!moveItemStackTo(remaining, playerStart, slots.size(), true)) {
+            return ItemStack.EMPTY;
+        }
+
+        var moved = graveInventory.removeItem(slot, stack.getCount() - remaining.getCount());
+        graveInventory.setChanged();
+        return moved;
     }
 
 }
