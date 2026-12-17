@@ -24,17 +24,23 @@ import java.util.function.Consumer;
 @EventBusSubscriber(modid = ModInfo.ID)
 public final class GameTests {
 
-    private static final Map<String, Consumer<GameTestHelper>> TESTS = Map.of(
-            "recipes", RecipeTests::run,
-            "resources", ResourceTests::run,
-            "localizations", LocalizationTests::run,
-            "inventory/pickup", GraveInventoryTests::pickup,
-            "inventory/shift_click", GraveInventoryTests::shiftClick,
-            "inventory/partial_transfer", GraveInventoryTests::partialTransfer,
-            "inventory/take_all", GraveInventoryTests::takeAll,
-            "inventory/components", GraveInventoryTests::components,
-            "inventory/capacity", GraveInventoryTests::capacity,
-            "inventory/shared_grave", GraveInventoryTests::sharedGrave);
+    private static final Map<String, Consumer<GameTestHelper>> TESTS = Map.ofEntries(
+            Map.entry("recipes", RecipeTests::run),
+            Map.entry("resources", ResourceTests::run),
+            Map.entry("localizations", LocalizationTests::run),
+            Map.entry("inventory/pickup", GraveInventoryTests::pickup),
+            Map.entry("inventory/shift_click", GraveInventoryTests::shiftClick),
+            Map.entry("inventory/partial_transfer", GraveInventoryTests::partialTransfer),
+            Map.entry("inventory/take_all", GraveInventoryTests::takeAll),
+            Map.entry("inventory/components", GraveInventoryTests::components),
+            Map.entry("inventory/capacity", GraveInventoryTests::capacity),
+            Map.entry("inventory/shared_grave", GraveInventoryTests::sharedGrave),
+            Map.entry("persistence/metadata", GravePersistenceTests::metadata),
+            Map.entry("persistence/items", GravePersistenceTests::items),
+            Map.entry("persistence/pickup", GravePersistenceTests::pickup),
+            Map.entry("persistence/shift_click", GravePersistenceTests::shiftClick),
+            Map.entry("persistence/take_all", GravePersistenceTests::takeAll),
+            Map.entry("persistence/partial_transfer", GravePersistenceTests::partialTransfer));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
