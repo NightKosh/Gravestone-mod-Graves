@@ -15,7 +15,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
@@ -224,7 +223,7 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
 
         var flower = state.getValue(BlockGraveStone.FLOWER);
         if (flower != FlowerType.NONE) {
-            GraveInventory.dropItem(new ItemStack(Items.POPPY), level, pos);
+            GraveInventory.dropItem(new ItemStack(flower.getFlower()), level, pos);
         }
         this.inventory.dropAllItems();
         GraveInventory.dropItem(GraveStoneHelper.getBlockItemStack(level, pos, state), level, pos);
