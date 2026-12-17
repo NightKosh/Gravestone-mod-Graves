@@ -27,7 +27,14 @@ public final class GameTests {
     private static final Map<String, Consumer<GameTestHelper>> TESTS = Map.of(
             "recipes", RecipeTests::run,
             "resources", ResourceTests::run,
-            "localizations", LocalizationTests::run);
+            "localizations", LocalizationTests::run,
+            "inventory/pickup", GraveInventoryTests::pickup,
+            "inventory/shift_click", GraveInventoryTests::shiftClick,
+            "inventory/partial_transfer", GraveInventoryTests::partialTransfer,
+            "inventory/take_all", GraveInventoryTests::takeAll,
+            "inventory/components", GraveInventoryTests::components,
+            "inventory/capacity", GraveInventoryTests::capacity,
+            "inventory/shared_grave", GraveInventoryTests::sharedGrave);
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
