@@ -1,0 +1,23 @@
+name: GameTests
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  gametest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: bash ./gradlew runGameTestServer --stacktrace
+      - name: Verify GraveStone tests ran
+        run: grep -F "Running test environment 'gravestone:default'" runs/gameTestServer/logs/latest.log
