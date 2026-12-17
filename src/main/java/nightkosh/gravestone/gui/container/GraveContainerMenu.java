@@ -24,6 +24,8 @@ public class GraveContainerMenu extends AbstractContainerMenu {
     public static final int ROWS_COUNT = 6;
     public static final int COLUMNS_COUNT = 9;
     public static final int SLOT_WIDTH = 18;
+    public static final int TAKE_ALL = 0;
+    private static final int PLAYER_START = ROWS_COUNT * COLUMNS_COUNT;
     private final GraveInventory graveInventory;
 
     public GraveContainerMenu(int containerId, Inventory inv, FriendlyByteBuf extraData) {
@@ -72,11 +74,32 @@ public class GraveContainerMenu extends AbstractContainerMenu {
     @Nonnull
     @Override
     public ItemStack quickMoveStack(@Nonnull Player player, int slot) {
-        int playerStart = ROWS_COUNT * COLUMNS_COUNT;
-        if (slot < 0 || slot >= playerStart) {
+        if (slot < 0 || slot >= PLAYER_START) {
             return ItemStack.EMPTY;
         }
 
+        return transferToPlayer(slot);
+    }
+
+    @Override
+    public boolean clickMenuButton(@Nonnull Player player, int buttonId) {
+        if (buttonId != TAKE_ALL || !stillValid(player)) {
+            return false;
+        }
+
+        var items = graveInventory.getGraveContent();
+        for (int slot = 0; slot < items.size();) {
+            int size = items.size();
+            transferToPlayer(slot);
+            // A full transfer shifts the next stack into this slot.
+            if (items.size() == size) {
+                slot++;
+            }
+        }
+        return true;
+    }
+
+    private ItemStack transferToPlayer(int slot) {
         var stack = graveInventory.getItem(slot);
         if (stack.isEmpty()) {
             return ItemStack.EMPTY;
@@ -84,7 +107,7 @@ public class GraveContainerMenu extends AbstractContainerMenu {
 
         // Keep the original intact so removeItem can compact the grave after a full transfer.
         var remaining = stack.copy();
-        if (!moveItemStackTo(remaining, playerStart, slots.size(), true)) {
+        if (!moveItemStackTo(remaining, PLAYER_START, slots.size(), true)) {
             return ItemStack.EMPTY;
         }
 

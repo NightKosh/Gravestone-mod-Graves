@@ -2,6 +2,7 @@ package nightkosh.gravestone.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -23,6 +24,15 @@ public class GraveInventoryScreen extends AbstractContainerScreen<GraveContainer
 
     public GraveInventoryScreen(GraveContainerMenu menu, Inventory inventoryPlayer, Component title) {
         super(menu, inventoryPlayer, title, 176, 114 + GraveContainerMenu.ROWS_COUNT * GraveContainerMenu.SLOT_WIDTH);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(Button.builder(Component.translatable("gui.gravestone.take_all"),
+                        button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, GraveContainerMenu.TAKE_ALL))
+                .bounds(leftPos + imageWidth - 86, topPos + inventoryLabelY - 3, 78, 13)
+                .build());
     }
 
     @Override

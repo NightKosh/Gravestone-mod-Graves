@@ -20,6 +20,7 @@
 
   "gravestone.material.title": "Made of",
 
+  "gui.gravestone.take_all": "Take all",
   "gui.gravestone.chisel.title" : "Enter new gravestone text:",
 
   "enchantment.gravestone.soulbound": "Soulbound",
