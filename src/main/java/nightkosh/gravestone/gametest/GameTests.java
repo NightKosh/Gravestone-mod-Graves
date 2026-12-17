@@ -40,7 +40,14 @@ public final class GameTests {
             Map.entry("persistence/pickup", GravePersistenceTests::pickup),
             Map.entry("persistence/shift_click", GravePersistenceTests::shiftClick),
             Map.entry("persistence/take_all", GravePersistenceTests::takeAll),
-            Map.entry("persistence/partial_transfer", GravePersistenceTests::partialTransfer));
+            Map.entry("persistence/partial_transfer", GravePersistenceTests::partialTransfer),
+            Map.entry("generation/player_death", GraveGenerationTests::playerDeath),
+            Map.entry("generation/empty", GraveGenerationTests::empty),
+            Map.entry("generation/empty_disabled", GraveGenerationTests::emptyDisabled),
+            Map.entry("generation/disabled", GraveGenerationTests::disabled),
+            Map.entry("generation/keep_inventory", GraveGenerationTests::keepInventory),
+            Map.entry("generation/gold", GraveGenerationTests::gold),
+            Map.entry("generation/diamond", GraveGenerationTests::diamond));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
