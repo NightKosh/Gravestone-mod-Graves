@@ -83,7 +83,16 @@ public final class GameTests {
             Map.entry("advancement/dead_men_trade_no_emeralds", AdvancementTests::villager),
             Map.entry("advancement/this_is_fine", AdvancementTests::thisIsFine),
             Map.entry("advancement/void_insurance", AdvancementTests::voidInsurance),
-            Map.entry("advancement/soulbound", AdvancementTests::soulbound));
+            Map.entry("advancement/soulbound", AdvancementTests::soulbound),
+            Map.entry("config/blacklisted_dimension", GraveConfigTests::blacklistedDimension),
+            Map.entry("config/other_dimension", GraveConfigTests::otherDimension),
+            Map.entry("config/restricted_area", GraveConfigTests::restrictedArea),
+            Map.entry("config/area_bounds", GraveConfigTests::areaBounds),
+            Map.entry("config/invalid_areas", GraveConfigTests::invalidAreas),
+            Map.entry("config/area_reload", GraveConfigTests::areaReload),
+            Map.entry("config/save_none", GraveConfigTests::saveNone),
+            Map.entry("config/save_half", GraveConfigTests::saveHalf),
+            Map.entry("config/save_all", GraveConfigTests::saveAll));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
