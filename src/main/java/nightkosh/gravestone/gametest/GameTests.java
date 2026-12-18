@@ -92,7 +92,17 @@ public final class GameTests {
             Map.entry("config/area_reload", GraveConfigTests::areaReload),
             Map.entry("config/save_none", GraveConfigTests::saveNone),
             Map.entry("config/save_half", GraveConfigTests::saveHalf),
-            Map.entry("config/save_all", GraveConfigTests::saveAll));
+            Map.entry("config/save_all", GraveConfigTests::saveAll),
+            Map.entry("pets/dog", PetGraveTests::dog),
+            Map.entry("pets/cat", PetGraveTests::cat),
+            Map.entry("pets/horse", PetGraveTests::horse),
+            Map.entry("pets/villager", PetGraveTests::villager),
+            Map.entry("pets/offline_owner", PetGraveTests::offlineOwner),
+            Map.entry("pets/wild_wolf", PetGraveTests::wildWolf),
+            Map.entry("pets/wild_cat", PetGraveTests::wildCat),
+            Map.entry("pets/wild_horse", PetGraveTests::wildHorse),
+            Map.entry("pets/disabled", PetGraveTests::petsDisabled),
+            Map.entry("pets/villagers_disabled", PetGraveTests::villagersDisabled));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
