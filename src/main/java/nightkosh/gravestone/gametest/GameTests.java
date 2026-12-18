@@ -73,7 +73,17 @@ public final class GameTests {
             Map.entry("destruction/flower", GraveDestructionTests::flower),
             Map.entry("destruction/explosion", GraveDestructionTests::explosion),
             Map.entry("destruction/auto_removal", GraveDestructionTests::autoRemoval),
-            Map.entry("destruction/support", GraveDestructionTests::support));
+            Map.entry("destruction/support", GraveDestructionTests::support),
+            Map.entry("advancement/proper_burial", AdvancementTests::properBurial),
+            Map.entry("advancement/press_f", AdvancementTests::pressF),
+            Map.entry("advancement/last_words", AdvancementTests::lastWords),
+            Map.entry("advancement/tomb_raider", AdvancementTests::tombRaider),
+            Map.entry("advancement/faithful_dog", AdvancementTests::faithfulDog),
+            Map.entry("advancement/faithful_cat", AdvancementTests::faithfulCat),
+            Map.entry("advancement/dead_men_trade_no_emeralds", AdvancementTests::villager),
+            Map.entry("advancement/this_is_fine", AdvancementTests::thisIsFine),
+            Map.entry("advancement/void_insurance", AdvancementTests::voidInsurance),
+            Map.entry("advancement/soulbound", AdvancementTests::soulbound));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
