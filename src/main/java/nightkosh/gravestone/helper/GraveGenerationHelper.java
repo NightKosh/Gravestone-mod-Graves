@@ -355,8 +355,10 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 graveEntity.setSpawner(true);
                 if (entity instanceof Player player) {
                     graveEntity.setOwner(player.getUUID().toString());
-                } else if (entity instanceof TamableAnimal tamable && tamable.isTame() && tamable.getOwner() != null) {
-                    graveEntity.setOwner(tamable.getOwner().getUUID().toString());
+                } else if (entity instanceof TamableAnimal tamable && tamable.isTame() && tamable.getOwnerReference() != null) {
+                    graveEntity.setOwner(tamable.getOwnerReference().getUUID().toString());
+                } else if (entity instanceof AbstractHorse horse && horse.isTamed() && horse.getOwnerReference() != null) {
+                    graveEntity.setOwner(horse.getOwnerReference().getUUID().toString());
                 }
                 return true;
             }
