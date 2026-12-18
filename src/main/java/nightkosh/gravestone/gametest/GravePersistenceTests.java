@@ -123,7 +123,7 @@ final class GravePersistenceTests {
         }
     }
 
-    private static GraveStoneBlockEntity reload(GraveTestFixture t) {
+    static GraveStoneBlockEntity reload(GraveTestFixture t) {
         var level = t.helper.getLevel();
         var pos = t.grave.getBlockPos();
         var registries = level.registryAccess();

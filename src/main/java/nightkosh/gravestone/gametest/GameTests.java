@@ -102,7 +102,15 @@ public final class GameTests {
             Map.entry("pets/wild_cat", PetGraveTests::wildCat),
             Map.entry("pets/wild_horse", PetGraveTests::wildHorse),
             Map.entry("pets/disabled", PetGraveTests::petsDisabled),
-            Map.entry("pets/villagers_disabled", PetGraveTests::villagersDisabled));
+            Map.entry("pets/villagers_disabled", PetGraveTests::villagersDisabled),
+            Map.entry("interaction/flowers", GraveInteractionTests::flowers),
+            Map.entry("interaction/occupied", GraveInteractionTests::occupied),
+            Map.entry("interaction/ground", GraveInteractionTests::ground),
+            Map.entry("interaction/creative", GraveInteractionTests::creative),
+            Map.entry("interaction/chisel", GraveInteractionTests::chisel),
+            Map.entry("interaction/inscription", GraveInteractionTests::inscription),
+            Map.entry("interaction/legacy_text", GraveInteractionTests::legacyText),
+            Map.entry("interaction/formatted_text", GraveInteractionTests::formattedText));
 
     static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
