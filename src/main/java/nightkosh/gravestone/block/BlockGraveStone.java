@@ -1,7 +1,5 @@
 package nightkosh.gravestone.block;
 
-import com.google.gson.JsonParser;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
@@ -10,8 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -229,13 +225,7 @@ public class BlockGraveStone extends BaseEntityBlock implements SimpleWaterlogge
                 if (item == null || item.isEmpty() || !stack.canPerformAction(ItemAbilities.SHOVEL_DOUSE)) {
                     String deathMessageJson = grave.getDeathMessageJson();
                     if (StringUtils.isNoneBlank(deathMessageJson)) {
-                        var ops = RegistryOps.create(JsonOps.INSTANCE, level.registryAccess());
-                        var json = JsonParser.parseString(deathMessageJson);
-                        var component = ComponentSerialization.CODEC
-                                .parse(ops, json)
-                                .result()
-                                .orElse(Component.empty());
-                        player.sendSystemMessage(component);
+                        player.sendSystemMessage(GraveStoneHelper.readInscription(deathMessageJson, level.registryAccess()));
                     }
 
                     if (grave.getAge() > 0) {

@@ -1,5 +1,6 @@
 package nightkosh.gravestone.packet;
 
+import com.google.gson.JsonPrimitive;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -57,10 +58,15 @@ public record ChiselMessageToServer(
                 if (GSConfigs.DEBUG_MODE.get()) {
                     LOGGER.info("Going to set grave text at {}", pos.toShortString());
                 }
-                grave.setDeathMessageJson(msg.text());
+                msg.applyTo(grave);
                 grave.setChanged();
             }
         });
     }
 
+    public void applyTo(GraveStoneBlockEntity grave) {
+        if (!text.isBlank()) {
+            grave.setDeathMessageJson(new JsonPrimitive(text).toString());
+        }
+    }
 }

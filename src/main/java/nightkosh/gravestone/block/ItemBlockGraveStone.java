@@ -1,11 +1,7 @@
 package nightkosh.gravestone.block;
 
-import com.google.gson.JsonParser;
-import com.mojang.serialization.JsonOps;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -15,6 +11,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone.helper.GraveStoneHelper;
 
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
@@ -71,15 +68,8 @@ public class ItemBlockGraveStone extends BlockItem {
         if (data != null) {
             var tag = data.copyTag();
             if (tag != null) {
-                if (tag.contains(GraveStoneBlockEntity.TAG_DEATH_MESSAGE)) {
-                    var ops = RegistryOps.create(JsonOps.INSTANCE, context.level().registryAccess());
-                    var json = JsonParser.parseString(tag.getString(GraveStoneBlockEntity.TAG_DEATH_MESSAGE).get());
-                    var component = ComponentSerialization.CODEC
-                            .parse(ops, json)
-                            .result()
-                            .orElse(Component.empty());
-                    consumer.accept(component);
-                }
+                tag.getString(GraveStoneBlockEntity.TAG_DEATH_MESSAGE).ifPresent(text ->
+                        consumer.accept(GraveStoneHelper.readInscription(text, context.registries())));
                 if (tag.getIntOr(GraveStoneBlockEntity.TAG_AGE, 0) > 0) {
                     consumer.accept(Component.translatable("item.grave.age")
                             .append(" " + tag.getInt(GraveStoneBlockEntity.TAG_AGE).get() + " ")

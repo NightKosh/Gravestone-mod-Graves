@@ -51,14 +51,10 @@ public class ChiselScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(CommonComponents.GUI_DONE, (button) -> {
-                            grave.setDeathMessageJson(this.nameField.getValue());
-                            GSMessages.sendToServer(
-                                    new ChiselMessageToServer(
-                                            this.grave.getBlockPos().getX(),
-                                            this.grave.getBlockPos().getY(),
-                                            this.grave.getBlockPos().getZ(),
-                                            this.nameField.getValue())
-                            );
+                            var pos = grave.getBlockPos();
+                            var message = new ChiselMessageToServer(pos.getX(), pos.getY(), pos.getZ(), nameField.getValue());
+                            message.applyTo(grave);
+                            GSMessages.sendToServer(message);
                             this.minecraft.setScreenAndShow(null); // close GUI
                         })
                         .bounds(x + 5, y + 120, 55, 20)

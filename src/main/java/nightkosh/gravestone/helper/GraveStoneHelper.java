@@ -1,8 +1,18 @@
 package nightkosh.gravestone.helper;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParseException;
+import com.google.gson.Strictness;
+import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -17,6 +27,7 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSBlocks;
 import nightkosh.gravestone.core.config.GSConfigs;
 import org.apache.commons.lang3.StringUtils;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * GraveStone mod
@@ -25,6 +36,25 @@ import org.apache.commons.lang3.StringUtils;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class GraveStoneHelper {
+    private static final Gson INSCRIPTION_JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
+
+    public static Component readInscription(String text, @Nullable HolderLookup.Provider registries) {
+        // Older graves can contain plain text instead of a serialized chat component.
+        String trimmed = text.stripLeading();
+        if (trimmed.startsWith("{") || trimmed.startsWith("[") || trimmed.startsWith("\"")) {
+            try {
+                var ops = registries == null ?
+                        JsonOps.INSTANCE :
+                        RegistryOps.create(JsonOps.INSTANCE, registries);
+                return ComponentSerialization.CODEC.parse(ops, INSCRIPTION_JSON.fromJson(text, JsonElement.class))
+                        .result()
+                        .orElseGet(() -> Component.literal(text));
+            } catch (JsonParseException ignored) {
+                // A literal inscription can also start with a JSON delimiter.
+            }
+        }
+        return Component.literal(text);
+    }
 
     /**
      * Check ground type and replace it on dirt if it grass or mycelium
