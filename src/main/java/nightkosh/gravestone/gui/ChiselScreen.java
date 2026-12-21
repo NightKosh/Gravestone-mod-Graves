@@ -9,7 +9,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone.block_entity.AInscriptionBlockEntity;
 import nightkosh.gravestone.core.event.GSMessages;
 import nightkosh.gravestone.packet.ChiselMessageToServer;
 
@@ -24,16 +24,16 @@ import javax.annotation.Nonnull;
 public class ChiselScreen extends Screen {
 
     private final Component title = Component.translatable("gui.gravestone.chisel.title");
-    private final GraveStoneBlockEntity grave;
+    private final AInscriptionBlockEntity grave;
 
     private EditBox nameField;
 
-    public ChiselScreen(GraveStoneBlockEntity grave) {
+    public ChiselScreen(AInscriptionBlockEntity grave) {
         super(Component.empty());
         this.grave = grave;
     }
 
-    public static void open(GraveStoneBlockEntity grave) {
+    public static void open(AInscriptionBlockEntity grave) {
         Minecraft.getInstance().setScreenAndShow(new ChiselScreen(grave));
     }
 
@@ -44,7 +44,7 @@ public class ChiselScreen extends Screen {
 
         this.nameField = new EditBox(this.font, x - 50, 100, 100, 20,
                 null, Component.empty());
-        this.nameField.setMaxLength(32);
+        this.nameField.setMaxLength(AInscriptionBlockEntity.SINGLE_LINE_LIMIT);
         this.nameField.setFocused(true);
         this.nameField.setCanLoseFocus(false);
         this.nameField.moveCursorToEnd(false);

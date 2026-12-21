@@ -1,6 +1,6 @@
 package nightkosh.gravestone.packet;
 
-import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonObject;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -8,8 +8,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nightkosh.gravestone.api.ModInfo;
-import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone.block_entity.AInscriptionBlockEntity;
 import nightkosh.gravestone.core.config.GSConfigs;
+import nightkosh.gravestone.core.GSItems;
+import org.apache.commons.lang3.StringUtils;
+import net.minecraft.world.level.block.Block;
 
 import javax.annotation.Nonnull;
 
@@ -53,20 +56,29 @@ public record ChiselMessageToServer(
                 LOGGER.info("Going to handle ChiselMessageToServer");
             }
             var pos = new BlockPos(msg.xPos, msg.yPos, msg.zPos);
-            var level = context.player().level();
-            if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
+            var player = context.player();
+            var level = player.level();
+            if (player.isHolding(GSItems.CHISEL.get()) && level.hasChunkAt(pos) &&
+                    level.getBlockEntity(pos) instanceof AInscriptionBlockEntity grave &&
+                    player.isWithinBlockInteractionRange(pos, grave.inscriptionReachExtension()) &&
+                    StringUtils.isBlank(grave.getDeathMessageJson()) &&
+                    grave.acceptsInscription(msg.text())) {
                 if (GSConfigs.DEBUG_MODE.get()) {
                     LOGGER.info("Going to set grave text at {}", pos.toShortString());
                 }
                 msg.applyTo(grave);
                 grave.setChanged();
+                var state = grave.getBlockState();
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
             }
         });
     }
 
-    public void applyTo(GraveStoneBlockEntity grave) {
+    public void applyTo(AInscriptionBlockEntity grave) {
         if (!text.isBlank()) {
-            grave.setDeathMessageJson(new JsonPrimitive(text).toString());
+            var inscription = new JsonObject();
+            inscription.addProperty("text", text);
+            grave.setDeathMessageJson(inscription.toString());
         }
     }
 }

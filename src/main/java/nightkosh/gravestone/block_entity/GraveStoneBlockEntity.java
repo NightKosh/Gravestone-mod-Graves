@@ -1,12 +1,8 @@
 package nightkosh.gravestone.block_entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
@@ -20,7 +16,6 @@ import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Spawner;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -47,18 +42,14 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, ISpawnerEntity, Spawner {
+public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements MenuProvider, ISpawnerEntity, Spawner {
 
     public static GraveSpawnerHelper graveSpawnerHelper = new GraveSpawnerHelper();
 
-    public static final String TAG_AGE = "Age";
-    public static final String TAG_DEATH_MESSAGE = "deathMessageJson";
     public static final String TAG_PLAYER_ID = "PlayerId";
     public static final String TAG_IS_SPAWNER = "isSpawner";
 
     protected GraveInventory inventory;
-    protected String deathMessageJson;
-    protected int age = -1;
     protected String playerId = "";
     protected boolean isSpawner = false;
     protected int spawnerHelperId;
@@ -110,44 +101,12 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
         this.inventory = inventory;
     }
 
-    public String getDeathMessageJson() {
-        return deathMessageJson;
-    }
-
-    public void setDeathMessageJson(String deathMessageJson) {
-        this.deathMessageJson = deathMessageJson;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
     protected void setRandomAge() {
         age = 10 + (new Random()).nextInt(100);
     }
 
     public boolean isEmpty() {
         return inventory.isEmpty();
-    }
-
-    @Override
-    public void handleUpdateTag(@Nonnull ValueInput in) {
-        this.loadAdditional(in);
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Nonnull
-    @Override
-    public CompoundTag getUpdateTag(@Nonnull HolderGetter.Provider provider) {
-        return this.saveWithoutMetadata(provider);
     }
 
     @Nonnull
@@ -165,12 +124,8 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
     @Override
     public void loadAdditional(@Nonnull ValueInput in) {
         super.loadAdditional(in);
-        // age
-        age = in.getIntOr(TAG_AGE, 0);
         // grave loot
         inventory.readItems(in);
-        // death text
-        deathMessageJson = in.getString(TAG_DEATH_MESSAGE).orElse(null);
         // owner
         playerId = in.getString(TAG_PLAYER_ID).orElse(null);
 
@@ -189,14 +144,8 @@ public class GraveStoneBlockEntity extends BlockEntity implements MenuProvider, 
     @Override
     public void saveAdditional(@Nonnull ValueOutput out) {
         super.saveAdditional(out);
-        // age
-        out.putInt(TAG_AGE, age);
         // grave loot
         inventory.saveItems(out);
-        // death text
-        if (StringUtils.isNoneBlank(deathMessageJson)) {
-            out.putString(TAG_DEATH_MESSAGE, deathMessageJson);
-        }
         // owner
         if (playerId != null) {
             out.putString(TAG_PLAYER_ID, playerId);
