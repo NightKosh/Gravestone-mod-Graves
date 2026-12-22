@@ -1,6 +1,11 @@
 package nightkosh.gravestone.gametest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import nightkosh.gravestone.api.grave_position.IGravePositionHandler;
+import nightkosh.gravestone.helper.api.APIGraveGeneration;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -54,6 +59,67 @@ final class GravePlacementTests {
         helper.assertTrue(item.isRemoved() && grave.getInventory().countItem(Items.DIAMOND) == 3,
                 "Death drops lost or duplicated at " + expected);
         return grave;
+    }
+
+    static void crossDimension(GameTestHelper helper) {
+        checkDestination(helper, helper.getLevel()
+                .getServer()
+                .getLevel(Level.END));
+    }
+
+    static void missingDimension(GameTestHelper helper) {
+        checkDestination(helper, null);
+    }
+
+    private static void checkDestination(GameTestHelper helper, Level destination) {
+        var origin = helper.getLevel();
+        var death = column(helper, Blocks.AIR, Blocks.AIR);
+        int top = destination == null
+                ? origin.getMaxY()
+                : Math.min(origin.getMaxY(), destination.getMaxY());
+        var target = new BlockPos(death.getX(), top - 2, death.getZ());
+        helper.assertTrue(origin.isEmptyBlock(target) && (destination == null || destination.isEmptyBlock(target)),
+                "Test site occupied");
+        var handler = new IGravePositionHandler() {
+            @Override
+            public boolean condition(Level level, Entity entity, BlockPos pos, DamageSource source) {
+                return level == origin && death.equals(pos);
+            }
+
+            @Override
+            public BlockPos gravePosition(Level level, Entity entity, BlockPos pos, DamageSource source) {
+                return target;
+            }
+
+            @Override
+            public Direction graveFacing(Level level, Entity entity, BlockPos pos, DamageSource source) {
+                return Direction.NORTH;
+            }
+
+            @Override
+            public Level getLevel(Level level, Entity entity, BlockPos pos, DamageSource source) {
+                return destination;
+            }
+        };
+        APIGraveGeneration.GRAVE_POSITION_HANDLERS.addFirst(handler);
+        try {
+            var item = drop(helper, death, origin.damageSources()
+                    .generic());
+            helper.assertTrue(origin.isEmptyBlock(target), "Grave placed in death dimension");
+            var graveEntity = destination == null
+                    ? origin.getBlockEntity(death)
+                    : destination.getBlockEntity(target);
+            helper.assertTrue(graveEntity instanceof GraveStoneBlockEntity grave &&
+                    grave.getInventory()
+                            .countItem(Items.DIAMOND) == 3 && item.isRemoved(), "Death drops not transferred");
+        } finally {
+            APIGraveGeneration.GRAVE_POSITION_HANDLERS.remove(handler);
+            if (destination != null) {
+                destination.removeBlock(target, false);
+            }
+            origin.removeBlock(target, false);
+        }
+        helper.succeed();
     }
 
     static void water(GameTestHelper helper) {

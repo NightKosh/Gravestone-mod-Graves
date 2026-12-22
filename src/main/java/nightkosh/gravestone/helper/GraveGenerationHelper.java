@@ -307,23 +307,30 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             int age, GraveInfoOnDeath graveInfo, DamageSource damageSource) {
         BlockPos newPos = null;
         Direction direction = null;
-        Level newLevel = null;
+        Level newLevel = level;
 
         boolean hasCustomLocation = false;
-        try {
-            for (var position : APIGraveGeneration.GRAVE_POSITION_HANDLERS) {
+        for (var position : APIGraveGeneration.GRAVE_POSITION_HANDLERS) {
+            try {
                 if (position.condition(level, entity, pos, damageSource)) {
-                    newPos = position.gravePosition(level, entity, pos, damageSource);
-                    if (newPos != null) {
+                    var candidate = position.gravePosition(level, entity, pos, damageSource);
+                    if (candidate == null) {
+                        continue;
+                    }
+                    var target = position.getLevel(level, entity, pos, damageSource);
+                    var facing = position.graveFacing(level, entity, pos, damageSource);
+                    if (target != null && facing != null && facing.getAxis()
+                            .isHorizontal()) {
+                        newPos = candidate;
+                        newLevel = target;
+                        direction = facing;
                         hasCustomLocation = true;
-                        direction = position.graveFacing(level, entity, pos, damageSource);
-                        newLevel = position.getLevel(level, entity, pos, damageSource);
                         break;
                     }
                 }
+            } catch (Exception e) {
+                LOGGER.error("Can't get custom position of grave!", e);
             }
-        } catch (Exception e) {
-            LOGGER.error("Can't get custom position of grave!");
         }
 
         if (hasCustomLocation) {
@@ -331,7 +338,6 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
         } else {
             direction = Direction.fromYRot(entity.getYRot());
             newPos = findPlaceForGrave(level, entity, pos, damageSource);
-            newLevel = level;
         }
 
         BackupsHelper.addBackup(entity, newLevel, newPos, items);
@@ -340,7 +346,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Trying to place grave at {}", newPos.toShortString());
             }
-            level.setBlock(
+            newLevel.setBlock(
                     newPos,
                     GSBlocks.getGraveBlock(graveInfo.graveType(), graveInfo.material())
                             .defaultBlockState()

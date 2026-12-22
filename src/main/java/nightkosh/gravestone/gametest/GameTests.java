@@ -48,6 +48,8 @@ public final class GameTests {
             Map.entry("generation/keep_inventory", GraveGenerationTests::keepInventory),
             Map.entry("generation/gold", GraveGenerationTests::gold),
             Map.entry("generation/diamond", GraveGenerationTests::diamond),
+            Map.entry("placement/missing_dimension", GravePlacementTests::missingDimension),
+            Map.entry("placement/cross_dimension", GravePlacementTests::crossDimension),
             Map.entry("placement/water", GravePlacementTests::water),
             Map.entry("placement/lava", GravePlacementTests::lava),
             Map.entry("placement/lava_disabled", GravePlacementTests::lavaDisabled),
