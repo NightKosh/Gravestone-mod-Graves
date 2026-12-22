@@ -20,14 +20,15 @@ out
 build
 .gradle
 
-# other
-eclipse
-run
-runs
-
 # Files from Forge MDK
 changelog.txt
 CREDITS.txt
 LICENSE.txt
 README.txt
 forge*changelog.txt
+
+# other
+eclipse
+run
+runs
+/logs/
