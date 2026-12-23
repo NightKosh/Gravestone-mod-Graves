@@ -28,7 +28,6 @@ import nightkosh.gravestone.gui.container.GraveContainerMenu;
 import nightkosh.gravestone.gui.container.GraveInventory;
 import nightkosh.gravestone.helper.GraveSpawnerHelper;
 import nightkosh.gravestone.helper.GraveStoneHelper;
-import nightkosh.gravestone.helper.GroupOfGravesSpawnerHelper;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.annotation.Nonnull;
@@ -42,7 +41,7 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements MenuProvider, ISpawnerEntity, Spawner {
+public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements MenuProvider, Spawner {
 
     public static GraveSpawnerHelper graveSpawnerHelper = new GraveSpawnerHelper();
 
@@ -52,8 +51,6 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
     protected GraveInventory inventory;
     protected String playerId = "";
     protected boolean isSpawner = false;
-    protected int spawnerHelperId;
-    protected GroupOfGravesSpawnerHelper spawnerHelper;
 
     protected final BaseSpawner spawner;
 
@@ -61,31 +58,6 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
         super(GSBlockEntities.getGravestone(), blockPos, state);
         spawner = graveSpawnerHelper.getSpawner(this);
         inventory = new GraveInventory(this);
-    }
-
-    //TODO
-//    @Override
-//    public void update() {
-//        if (spawnerHelperId != 0 && spawnerHelper == null) {
-//            var entity = this.getLevel().getEntity(spawnerHelperId);
-//
-//            if (entity instanceof GroupOfGravesSpawnerHelper) {
-//                spawnerHelper = (GroupOfGravesSpawnerHelper) entity;
-//            }
-//        }
-//
-//        spawner.update();
-//
-//    }
-
-    @Override
-    public Level getILevel() {
-        return getLevel();
-    }
-
-    @Override
-    public BlockPos getIPos() {
-        return getBlockPos();
     }
 
     @Override
@@ -156,12 +128,6 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
         if (spawner != null) {
             spawner.save(out);
         }
-
-        //spawnerHelper
-        if (haveSpawnerHelper()) {
-            //TODO
-//            tag.putInt("SpawnerHelperId", spawnerHelper.getEntityId());
-        }
     }
 
     @Override
@@ -205,24 +171,6 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
             return false;
         }
         return true;
-    }
-
-    @Override
-    public boolean haveSpawnerHelper() {
-        return spawnerHelper != null;
-    }
-
-    @Override
-    public GroupOfGravesSpawnerHelper getSpawnerHelper() {
-        return spawnerHelper;
-    }
-
-    public void setSpawnerHelper(GroupOfGravesSpawnerHelper spawnerHelper) {
-        this.spawnerHelper = spawnerHelper;
-        if (spawnerHelper != null) {
-            //TODO
-//            this.spawnerHelperId = spawnerHelper.getEntityId();
-        }
     }
 
     public boolean isSpawner() {
