@@ -90,6 +90,7 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
     @Nonnull
     @Override
     public AbstractContainerMenu createMenu(int containerId, @Nonnull Inventory inventory, @Nonnull Player player) {
+        this.inventory.unpackLootTable();
         return new GraveContainerMenu(containerId, inventory, this);
     }
 
@@ -166,7 +167,7 @@ public class GraveStoneBlockEntity extends AInscriptionBlockEntity implements Me
                 return player.isCreative() ||
                         StringUtils.isBlank(this.playerId) ||
                         player.getUUID().toString().equals(this.playerId) ||
-                        inventory.getGraveContent().isEmpty();
+                        inventory.isEmpty();
             }
             return false;
         }
