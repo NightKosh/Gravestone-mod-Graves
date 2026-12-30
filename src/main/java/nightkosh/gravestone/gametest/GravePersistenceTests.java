@@ -111,7 +111,7 @@ final class GravePersistenceTests {
                 "Expected only " + expected + " after reload, got " + items);
     }
 
-    private static void expectSavedChange(GraveTestFixture t, Runnable transfer) {
+    static void expectSavedChange(GraveTestFixture t, Runnable transfer) {
         var chunk = t.helper.getLevel().getChunkAt(t.grave.getBlockPos());
         // Simulate a clean chunk immediately after autosave. Never leave shared test chunks marked clean.
         chunk.tryMarkSaved();
