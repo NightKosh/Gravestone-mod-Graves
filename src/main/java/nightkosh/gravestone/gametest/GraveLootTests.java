@@ -22,7 +22,7 @@ import static nightkosh.gravestone.gametest.GraveTestFixture.POS;
 
 final class GraveLootTests {
 
-    private static GraveLoot fixedLoot() {
+    static GraveLoot fixedLoot() {
         // Vanilla diamond block always drops one block without an explosion.
         var table = Identifier.withDefaultNamespace("blocks/diamond_block");
         GraveLoot.register(table, (level, pos, context) -> Optional.of(

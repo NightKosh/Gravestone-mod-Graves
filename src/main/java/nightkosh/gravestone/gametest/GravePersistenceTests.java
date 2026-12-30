@@ -2,6 +2,7 @@ package nightkosh.gravestone.gametest;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
@@ -129,6 +130,13 @@ final class GravePersistenceTests {
         var registries = level.registryAccess();
         var tag = level.getChunkAt(pos).getBlockEntityNbtForSaving(pos, registries);
         t.helper.assertTrue(tag != null, "Chunk failed to serialize grave");
+        return load(t, tag);
+    }
+
+    static GraveStoneBlockEntity load(GraveTestFixture t, CompoundTag tag) {
+        var level = t.helper.getLevel();
+        var pos = t.grave.getBlockPos();
+        var registries = level.registryAccess();
         try {
             var bytes = new ByteArrayOutputStream();
             NbtIo.writeCompressed(tag, bytes);
