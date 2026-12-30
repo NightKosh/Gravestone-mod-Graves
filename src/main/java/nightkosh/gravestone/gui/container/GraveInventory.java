@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import nightkosh.gravestone.api.grave.GraveLoot;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.config.GSConfigs;
 
@@ -34,14 +36,22 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
 public class GraveInventory implements Container {
 
     public static final int DEFAULT_INVENTORY_SIZE = 54;
+    private static final String TAG_GRAVE_LOOT = "GraveLoot";
     private final GraveStoneBlockEntity grave;
     protected List<ItemStack> items = new ArrayList<>(DEFAULT_INVENTORY_SIZE);
+    private GraveLoot loot;
 
     public GraveInventory(GraveStoneBlockEntity grave) {
         this.grave = grave;
     }
 
+    public void setLoot(GraveLoot loot) {
+        this.loot = loot;
+        setChanged();
+    }
+
     public void readItems(@Nonnull ValueInput in) {
+        loot = in.read(TAG_GRAVE_LOOT, GraveLoot.CODEC).orElse(null);
         items = new ArrayList<>(DEFAULT_INVENTORY_SIZE);
         for (var s : in.listOrEmpty("Items", ItemStack.CODEC)) {
             items.add(s);
@@ -49,6 +59,12 @@ public class GraveInventory implements Container {
     }
 
     public void saveItems(@Nonnull ValueOutput out) {
+        if (loot != null) {
+            out.store(TAG_GRAVE_LOOT, GraveLoot.CODEC, loot);
+            if (items.isEmpty()) {
+                return;
+            }
+        }
         var list = out.list("Items", ItemStack.CODEC);
         for (var s : items) {
             list.add(s);
@@ -57,7 +73,7 @@ public class GraveInventory implements Container {
 
     @Override
     public boolean isEmpty() {
-        return items.isEmpty();
+        return loot == null && items.isEmpty();
     }
 
     public void addInventoryContent(ItemStack stack) {
@@ -140,6 +156,7 @@ public class GraveInventory implements Container {
      * Drop all holding items
      */
     public void dropAllItems() {
+        unpackLootTable();
         items.forEach(this::dropItem);
         items.clear();
         setChanged();
@@ -152,6 +169,7 @@ public class GraveInventory implements Container {
     @Nonnull
     @Override
     public ItemStack getItem(int slot) {
+        unpackLootTable();
         if (slot < 0 || slot >= items.size()) {
             return ItemStack.EMPTY;
         }
@@ -160,6 +178,13 @@ public class GraveInventory implements Container {
 
     @Override
     public void setItem(int slot, @Nonnull ItemStack stack) {
+        if (grave != null && grave.getLevel() != null &&
+                grave.getLevel().isClientSide() &&
+                !stack.isEmpty()) {
+            while (items.size() <= slot) {
+                items.add(ItemStack.EMPTY);
+            }
+        }
         if (slot < items.size()) {
             this.items.set(slot, stack);
             setChanged();
@@ -207,6 +232,7 @@ public class GraveInventory implements Container {
 
     @Override
     public void clearContent() {
+        loot = null;
         items.clear();
         setChanged();
     }
@@ -218,6 +244,29 @@ public class GraveInventory implements Container {
                         this.grave.getBlockPos().getX() + 0.5,
                         this.grave.getBlockPos().getY() + 0.5,
                         this.grave.getBlockPos().getZ() + 0.5) < 64;
+    }
+
+    public void unpackLootTable() {
+        if (loot != null && grave.getLevel() instanceof ServerLevel level) {
+            var pending = loot;
+            loot = null;
+            var pos = grave.getBlockPos();
+            if (items.isEmpty()) {
+                try {
+                    pending.generate(level, pos)
+                            .ifPresentOrElse(this::setAdditionalItems,
+                                    () -> LOGGER.error("Discarding grave loot {} at {} in {}: missing loot table, factory or loot parameters",
+                                            pending.table(), pos.toShortString(), level.dimension().identifier()));
+                } catch (RuntimeException e) {
+                    LOGGER.error("Discarding grave loot {} at {} in {}: generation failed",
+                            pending.table(), pos.toShortString(), level.dimension().identifier(), e);
+                }
+            } else {
+                LOGGER.error("Discarding conflicting grave loot table {} at {} in {}: preserving {} existing stacks",
+                        pending.table(), pos.toShortString(), level.dimension().identifier(), items.size());
+            }
+            setChanged();
+        }
     }
 
 }
