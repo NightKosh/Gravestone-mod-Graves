@@ -1,17 +1,12 @@
 package nightkosh.gravestone.gui.container;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -52,9 +47,18 @@ public class GraveInventory implements Container {
 
     public void readItems(@Nonnull ValueInput in) {
         loot = in.read(TAG_GRAVE_LOOT, GraveLoot.CODEC).orElse(null);
+        if (loot == null && in.read(TAG_GRAVE_LOOT, Codec.PASSTHROUGH).isPresent()) {
+            LOGGER.error("Ignoring malformed grave loot at {}", grave.getBlockPos().toShortString());
+        }
+        var saved = in.listOrEmpty("Items", ItemStack.CODEC);
         items = new ArrayList<>(DEFAULT_INVENTORY_SIZE);
-        for (var s : in.listOrEmpty("Items", ItemStack.CODEC)) {
-            items.add(s);
+        for (var stack : saved) {
+            addInventoryContent(stack);
+        }
+        if (loot != null && !saved.isEmpty() && items.isEmpty()) {
+            LOGGER.error("Discarding grave loot table {} at {}: existing stacks could not be decoded",
+                    loot.table(), grave.getBlockPos().toShortString());
+            loot = null;
         }
     }
 
@@ -77,7 +81,7 @@ public class GraveInventory implements Container {
     }
 
     public void addInventoryContent(ItemStack stack) {
-        if (stack != null && stack != ItemStack.EMPTY) {
+        if (stack != null && !stack.isEmpty()) {
             items.add(stack);
         }
     }
@@ -107,7 +111,7 @@ public class GraveInventory implements Container {
                     addInventoryContent(item);
                     savedItems--;
                 } else {
-                    dropItem(item, grave.getLevel(), grave.getBlockPos());
+                    dropItem(item);
                 }
             }
             setChanged();
@@ -136,7 +140,7 @@ public class GraveInventory implements Container {
      * @param stack Dropping item
      */
     public static void dropItem(ItemStack stack, Level level, BlockPos pos) {
-        if (stack != null && stack != ItemStack.EMPTY) {
+        if (stack != null && !stack.isEmpty()) {
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Grave drop: {} x {}, at {}", stack.getHoverName().getString(), stack.getCount(), pos.toShortString());
             }
@@ -144,7 +148,10 @@ public class GraveInventory implements Container {
             var entityItem = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack.copy());
             entityItem.setDeltaMovement(
                     0, level.getRandom().nextGaussian() * 0.1, 0);
-            level.addFreshEntity(entityItem);
+            if (!level.addFreshEntity(entityItem)) {
+                LOGGER.warn("Grave drop rejected at {} in {}: {}", pos.toShortString(),
+                        level.dimension().identifier(), stack);
+            }
         }
     }
 
@@ -178,15 +185,23 @@ public class GraveInventory implements Container {
 
     @Override
     public void setItem(int slot, @Nonnull ItemStack stack) {
-        if (grave != null && grave.getLevel() != null &&
-                grave.getLevel().isClientSide() &&
-                !stack.isEmpty()) {
+        if (slot < 0) {
+            return;
+        }
+        boolean client = grave != null &&
+                grave.getLevel() != null &&
+                grave.getLevel().isClientSide();
+        if (client && !stack.isEmpty()) {
             while (items.size() <= slot) {
                 items.add(ItemStack.EMPTY);
             }
         }
         if (slot < items.size()) {
-            this.items.set(slot, stack);
+            if (!client && stack.isEmpty()) {
+                items.remove(slot);
+            } else {
+                items.set(slot, stack);
+            }
             setChanged();
         }
     }

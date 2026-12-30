@@ -319,8 +319,9 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                     }
                     var target = position.getLevel(level, entity, pos, damageSource);
                     var facing = position.graveFacing(level, entity, pos, damageSource);
-                    if (target != null && facing != null && facing.getAxis()
-                            .isHorizontal()) {
+                    if (target != null && facing != null &&
+                            facing.getAxis().isHorizontal() &&
+                            !(target.getBlockState(candidate).getBlock() instanceof BlockGraveStone)) {
                         newPos = candidate;
                         newLevel = target;
                         direction = facing;
@@ -346,7 +347,13 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Trying to place grave at {}", newPos.toShortString());
             }
-            newLevel.setBlock(
+            // A position handler can point at an existing grave, even one of the same block type.
+            // TODO find another place
+            if (newLevel.getBlockState(newPos).getBlock() instanceof BlockGraveStone) {
+                LOGGER.warn("Skip grave generation for {} at {}, another grave here", entity.getName(), newPos.toShortString());
+                return false;
+            }
+            boolean placed = newLevel.setBlock(
                     newPos,
                     GSBlocks.getGraveBlock(graveInfo.graveType(), graveInfo.material())
                             .defaultBlockState()
@@ -354,7 +361,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                     Block.UPDATE_CLIENTS
             );
 
-            if (newLevel.getBlockEntity(newPos) instanceof GraveStoneBlockEntity graveEntity) {
+            if (placed && newLevel.getBlockEntity(newPos) instanceof GraveStoneBlockEntity graveEntity) {
                 graveEntity.setDeathMessageJson(deathMessageJson);
                 graveEntity.getInventory().setItems(items);
                 graveEntity.setAge(age);
@@ -368,7 +375,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 }
                 return true;
             }
-            GRAVE_LOGGER.info("Create {}'s grave at {}", entity.getName(), newPos.toShortString());
+            LOGGER.warn("Failed to place grave for {} at {}", entity.getName(), newPos.toShortString());
             return false;
         } else {
             var itemStack = new ItemStack(GSBlocks.getGraveBlock(graveInfo.graveType(), graveInfo.material()).asItem());
@@ -601,7 +608,8 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
         var state = level.getBlockState(pos);
         var posDown = pos.below();
         var stateDown = level.getBlockState(pos.below());
-        return (stateDown.isFaceSturdy(level, posDown, Direction.UP, SupportType.CENTER) ||
+        return !(state.getBlock() instanceof BlockGraveStone) &&
+                (stateDown.isFaceSturdy(level, posDown, Direction.UP, SupportType.CENTER) ||
                 stateDown.is(Blocks.DIRT_PATH) || stateDown.is(Blocks.FARMLAND) || stateDown.is(Blocks.ICE)) &&
                 (level.isEmptyBlock(pos) ||
                         state.getFluidState().isSource() ||

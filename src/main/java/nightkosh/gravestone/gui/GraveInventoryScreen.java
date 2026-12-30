@@ -27,6 +27,13 @@ public class GraveInventoryScreen extends AbstractContainerScreen<GraveContainer
     }
 
     @Override
+    protected void containerTick() {
+        if (!menu.stillValid(minecraft.player)) {
+            onClose();
+        }
+    }
+
+    @Override
     protected void init() {
         super.init();
         addRenderableWidget(Button.builder(Component.translatable("gui.gravestone.take_all"),

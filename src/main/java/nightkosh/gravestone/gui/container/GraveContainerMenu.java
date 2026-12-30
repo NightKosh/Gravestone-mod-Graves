@@ -1,6 +1,8 @@
 package nightkosh.gravestone.gui.container;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -11,6 +13,8 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSMenus;
 
 import javax.annotation.Nonnull;
+
+import static nightkosh.gravestone.ModGraveStone.LOGGER;
 
 /**
  * GraveStone mod
@@ -26,7 +30,7 @@ public class GraveContainerMenu extends AbstractContainerMenu {
     public static final int SLOT_WIDTH = 18;
     public static final int TAKE_ALL = 0;
     private static final int PLAYER_START = ROWS_COUNT * COLUMNS_COUNT;
-    private final GraveInventory graveInventory;
+    private final Container graveInventory;
 
     public GraveContainerMenu(int containerId, Inventory inv, FriendlyByteBuf extraData) {
         this(containerId, inv, inv.player.level().getBlockEntity(extraData.readBlockPos()));
@@ -34,7 +38,13 @@ public class GraveContainerMenu extends AbstractContainerMenu {
 
     public GraveContainerMenu(int containerId, Inventory playerInventory, BlockEntity blockEntity) {
         super(GSMenus.GRAVE.get(), containerId);
-        this.graveInventory = ((GraveStoneBlockEntity) blockEntity).getInventory();
+        if (blockEntity instanceof GraveStoneBlockEntity grave && !grave.isRemoved()) {
+            this.graveInventory = grave.getInventory();
+        } else {
+            LOGGER.warn("Ignoring stale grave menu {} in {}: found {}",
+                    containerId, playerInventory.player.level().dimension().identifier(), blockEntity);
+            this.graveInventory = new SimpleContainer(PLAYER_START);
+        }
 
         graveInventory.startOpen(playerInventory.player);
 
@@ -62,7 +72,7 @@ public class GraveContainerMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(@Nonnull Player player) {
-        return graveInventory.stillValid(player);
+        return graveInventory instanceof GraveInventory && graveInventory.stillValid(player);
     }
 
     @Override
@@ -74,7 +84,7 @@ public class GraveContainerMenu extends AbstractContainerMenu {
     @Nonnull
     @Override
     public ItemStack quickMoveStack(@Nonnull Player player, int slot) {
-        if (slot < 0 || slot >= PLAYER_START) {
+        if (slot < 0 || slot >= PLAYER_START || !stillValid(player)) {
             return ItemStack.EMPTY;
         }
 
@@ -83,11 +93,11 @@ public class GraveContainerMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(@Nonnull Player player, int buttonId) {
-        if (buttonId != TAKE_ALL || !stillValid(player)) {
+        if (buttonId != TAKE_ALL || !(graveInventory instanceof GraveInventory grave) || !stillValid(player)) {
             return false;
         }
 
-        var items = graveInventory.getGraveContent();
+        var items = grave.getGraveContent();
         for (int slot = 0; slot < items.size();) {
             int size = items.size();
             transferToPlayer(slot);

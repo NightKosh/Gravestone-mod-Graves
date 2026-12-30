@@ -21,8 +21,10 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import nightkosh.gravestone.api.ModInfo;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
+import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSAdvancements;
 import nightkosh.gravestone.core.GSCommands;
 import nightkosh.gravestone.core.MobHandler;
@@ -44,6 +46,15 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
  */
 @EventBusSubscriber(modid = ModInfo.ID)
 public class EventsHandler {
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onGraveBreak(BreakBlockEvent event) {
+        if (event.getState().hasBlockEntity() &&
+                event.getLevel().getBlockEntity(event.getPos()) instanceof GraveStoneBlockEntity grave &&
+                !grave.canBeLooted(event.getPlayer())) {
+            event.setCanceled(true);
+        }
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onPlayerClone(PlayerEvent.Clone event) {
