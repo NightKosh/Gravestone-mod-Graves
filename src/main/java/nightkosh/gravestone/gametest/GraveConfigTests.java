@@ -5,7 +5,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
@@ -163,7 +162,7 @@ final class GraveConfigTests {
         helper.setBlock(POS, Blocks.AIR);
         helper.setBlock(POS.above(), Blocks.AIR);
         var pos = helper.absolutePos(POS);
-        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var player = GraveGenerationTests.serverPlayer(helper);
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         var expected = List.of(new ItemStack(Items.DIAMOND, 3), new ItemStack(Items.COAL, 64),
                 new ItemStack(Items.APPLE, 7), new ItemStack(Items.IRON_SWORD), new ItemStack(Items.EMERALD, 12));

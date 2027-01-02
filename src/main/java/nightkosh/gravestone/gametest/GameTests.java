@@ -10,6 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import nightkosh.gravestone.api.ModInfo;
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 
 import net.neoforged.fml.jarcontents.JarContents;
 import java.util.Map;
@@ -74,6 +75,9 @@ public final class GameTests {
             Map.entry("persistence/shift_click", GravePersistenceTests::shiftClick),
             Map.entry("persistence/take_all", GravePersistenceTests::takeAll),
             Map.entry("persistence/partial_transfer", GravePersistenceTests::partialTransfer),
+            Map.entry("generation/player_age_partial_day", h -> GraveGenerationTests.playerAge(h, 23999, 0, false)),
+            Map.entry("generation/player_age_full_day", h -> GraveGenerationTests.playerAge(h, 24000, 1, true)),
+            Map.entry("generation/player_age_days", h -> GraveGenerationTests.playerAge(h, 72123, 3, false)),
             Map.entry("generation/player_death", GraveGenerationTests::playerDeath),
             Map.entry("generation/empty", GraveGenerationTests::empty),
             Map.entry("generation/empty_disabled", GraveGenerationTests::emptyDisabled),
@@ -131,6 +135,9 @@ public final class GameTests {
             Map.entry("config/save_none", GraveConfigTests::saveNone),
             Map.entry("config/save_half", GraveConfigTests::saveHalf),
             Map.entry("config/save_all", GraveConfigTests::saveAll),
+            Map.entry("pets/age_gold", h -> PetGraveTests.agePersistence(h, 101, EnumGraveMaterial.GOLD)),
+            Map.entry("pets/age_diamond", h -> PetGraveTests.agePersistence(h, 201, EnumGraveMaterial.DIAMOND)),
+            Map.entry("pets/age_tracking", PetGraveTests::ageTracking),
             Map.entry("pets/dog", PetGraveTests::dog),
             Map.entry("pets/cat", PetGraveTests::cat),
             Map.entry("pets/horse", PetGraveTests::horse),

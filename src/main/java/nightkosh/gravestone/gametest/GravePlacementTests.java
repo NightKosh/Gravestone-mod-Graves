@@ -11,7 +11,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.CommonHooks;
@@ -40,7 +39,7 @@ final class GravePlacementTests {
 
     private static ItemEntity drop(GameTestHelper helper, BlockPos death, DamageSource source) {
         var level = helper.getLevel();
-        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var player = GraveGenerationTests.serverPlayer(helper);
         player.setPos(death.getX() + 0.5, death.getY(), death.getZ() + 0.5);
         var item = new ItemEntity(level, player.getX(), player.getY(), player.getZ(), new ItemStack(Items.DIAMOND, 3));
         var drops = new ArrayList<ItemEntity>();

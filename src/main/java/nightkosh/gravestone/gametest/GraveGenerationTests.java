@@ -1,25 +1,30 @@
 package nightkosh.gravestone.gametest;
 
+import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.config.GSConfigs;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 /**
  * GraveStone mod
@@ -30,15 +35,28 @@ import java.util.ArrayList;
 final class GraveGenerationTests {
     private static final BlockPos POS = new BlockPos(1, 1, 1);
 
-    private static Player player(GameTestHelper helper) {
+    static ServerPlayer serverPlayer(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "grave-test"),
+                ClientInformation.createDefault());
+        // FakePlayer overrides die and awardStat. Use only its packet sink.
+        player.connection = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "grave-net")).connection;
+        return player;
+    }
+
+    private static ServerPlayer player(GameTestHelper helper) {
+        var player = serverPlayer(helper);
+        placePlayer(helper, player);
+        return player;
+    }
+
+    private static void placePlayer(GameTestHelper helper, Player player) {
         helper.setBlock(POS.below(), Blocks.DIRT);
         // Clear the test structure's barriers in the column scanned by getGround.
         helper.setBlock(POS, Blocks.AIR);
         helper.setBlock(POS.above(), Blocks.AIR);
-        var player = helper.makeMockPlayer(GameType.SURVIVAL);
         var pos = helper.absolutePos(POS);
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-        return player;
     }
 
     private static void die(Player player, boolean generateEmpty) {
@@ -53,6 +71,21 @@ final class GraveGenerationTests {
 
     private static void noGrave(GameTestHelper helper) {
         helper.assertTrue(helper.getLevel().isEmptyBlock(helper.absolutePos(POS)), "Unexpected grave at death location");
+    }
+
+    static void playerAge(GameTestHelper helper, int ticks, int expectedDays, boolean empty) {
+        var player = player(helper);
+        if (!empty) {
+            player.getInventory().setItem(0, new ItemStack(Items.DIAMOND));
+        }
+        var stat = Stats.CUSTOM.get(Stats.TIME_SINCE_DEATH);
+        player.awardStat(stat, ticks);
+        die(player, empty);
+
+        var grave = helper.getBlockEntity(POS, GraveStoneBlockEntity.class);
+        helper.assertTrue(grave.getAge() == expectedDays, "Expected " + expectedDays + " days, got " + grave.getAge());
+        helper.assertTrue(player.getStats().getValue(stat) == 0, "Time since death was not reset");
+        helper.succeed();
     }
 
     static void playerDeath(GameTestHelper helper) {

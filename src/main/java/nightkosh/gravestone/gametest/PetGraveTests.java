@@ -2,6 +2,7 @@ package nightkosh.gravestone.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -14,8 +15,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.event.EventHooks;
+import nightkosh.gravestone.core.GSAttachments;
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.api.grave.EnumGraveType;
+import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.config.GSConfigs;
 
@@ -31,6 +38,55 @@ import java.util.UUID;
 final class PetGraveTests {
     private static final BlockPos POS = new BlockPos(1, 1, 1);
 
+    static void ageTracking(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var owner = helper.makeMockPlayer(GameType.SURVIVAL);
+        var wolf = mob(helper, EntityTypes.WOLF);
+        var cat = mob(helper, EntityTypes.CAT);
+        var horse = mob(helper, EntityTypes.HORSE);
+        var villager = mob(helper, EntityTypes.VILLAGER);
+        cat.tame(owner);
+        long joined = level.getGameTime();
+        for (var mob : java.util.List.of(wolf, cat, horse, villager)) {
+            helper.assertTrue(level.addFreshEntity(mob), "Failed to add " + mob.getType());
+        }
+        helper.runAfterDelay(2, () -> {
+            long now = level.getGameTime();
+            for (var mob : java.util.List.of(wolf, horse, villager)) {
+                helper.assertTrue(!mob.hasData(GSAttachments.TAMED_AT.get()), "Unexpected tracking: " + mob.getType());
+            }
+            helper.assertTrue(cat.getData(GSAttachments.TAMED_AT.get()) == joined, "Tamed cat not tracked on load");
+            helper.assertTrue(!EventHooks.onAnimalTame(wolf, owner), "Taming cancelled");
+            wolf.tame(owner);
+            helper.runAfterDelay(2, () -> {
+                helper.assertTrue(wolf.getData(GSAttachments.TAMED_AT.get()) == now, "Wrong taming time");
+                helper.succeed();
+            });
+        });
+    }
+
+    static void agePersistence(GameTestHelper helper, int days, EnumGraveMaterial expected) {
+        var level = helper.getLevel();
+        var wolf = mob(helper, EntityTypes.WOLF);
+        wolf.tame(helper.makeMockPlayer(GameType.SURVIVAL));
+        long tamedAt = level.getGameTime() - days * 24000L - 23999;
+        wolf.setData(GSAttachments.TAMED_AT.get(), tamedAt);
+
+        var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+        wolf.saveWithoutId(out);
+        var restored = mob(helper, EntityTypes.WOLF);
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), out.buildResult()));
+        helper.assertTrue(restored.hasData(GSAttachments.TAMED_AT.get()), "Missing saved taming time");
+        helper.assertTrue(level.addFreshEntity(restored), "Failed to load pet");
+        helper.assertTrue(restored.getData(GSAttachments.TAMED_AT.get()) == tamedAt, "Taming time changed on load");
+
+        var grave = generate(helper, restored, EnumGraveType.DOG_GRAVE_STONE);
+        helper.assertTrue(grave.getAge() == days, "Expected " + days + " days, got " + grave.getAge());
+        helper.assertTrue(((BlockGraveStone) grave.getBlockState().getBlock()).material == expected,
+                "Wrong material for " + days + " days");
+        helper.succeed();
+    }
+
     static void dog(GameTestHelper helper) {
         checkPet(helper, EntityTypes.WOLF, EnumGraveType.DOG_GRAVE_STONE);
     }
@@ -45,6 +101,7 @@ final class PetGraveTests {
 
     static void villager(GameTestHelper helper) {
         var grave = generate(helper, mob(helper, EntityTypes.VILLAGER), EnumGraveType.VILLAGER_GRAVE_STONE);
+        helper.assertTrue(grave.getAge() == 0, "Villager grave has an age");
         helper.assertTrue(grave.getOwner() == null || grave.getOwner().isBlank(), "Villager grave has a player owner");
         helper.succeed();
     }

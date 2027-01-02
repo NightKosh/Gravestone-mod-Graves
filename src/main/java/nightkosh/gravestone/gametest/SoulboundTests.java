@@ -42,7 +42,7 @@ final class SoulboundTests {
         helper.setBlock(POS.below(), Blocks.DIRT);
         helper.setBlock(POS, Blocks.AIR);
         helper.setBlock(POS.above(), Blocks.AIR);
-        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var player = GraveGenerationTests.serverPlayer(helper);
         var pos = helper.absolutePos(POS);
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         return player;
