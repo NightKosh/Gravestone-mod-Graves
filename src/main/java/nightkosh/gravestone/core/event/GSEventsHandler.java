@@ -18,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -63,6 +64,16 @@ public class GSEventsHandler {
             }
             BackupsHelper.clonePlayer(event.getOriginal(), event.getEntity());
             GSEnchantmentHelper.restoreSoulBoundItems(event.getOriginal(), event.getEntity());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (GSConfigs.DEBUG_MODE.get()) {
+                LOGGER.info("LivingDeathEvent triggered for player {}", player.getScoreboardName());
+            }
+            GSEnchantmentHelper.rememberSoulboundSlots(player);
         }
     }
 

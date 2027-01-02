@@ -2,6 +2,7 @@ package nightkosh.gravestone.core;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,7 @@ import nightkosh.gravestone.api.ModInfo;
 import nightkosh.gravestone.capability.Backups;
 
 import javax.annotation.Nonnull;
+import java.util.IdentityHashMap;
 import java.util.function.Supplier;
 
 import static nightkosh.gravestone.ModGraveStone.LOGGER;
@@ -34,6 +36,10 @@ public final class GSAttachments {
                     AttachmentType.builder(holder -> ((LivingEntity) holder).level().getGameTime())
                             .serialize(Codec.LONG.fieldOf("time"))
                             .build());
+
+    public static final Supplier<AttachmentType<IdentityHashMap<ItemStack, Integer>>> SOULBOUND_SLOTS =
+            ATTACHMENT_TYPES.register("soulbound_slots", () ->
+                    AttachmentType.builder(() -> new IdentityHashMap<ItemStack, Integer>()).build());
 
     public static final Supplier<AttachmentType<Backups>> BACKUPS =
             ATTACHMENT_TYPES.register("backups", () ->

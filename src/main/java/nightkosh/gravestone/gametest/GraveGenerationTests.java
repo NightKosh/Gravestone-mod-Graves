@@ -36,9 +36,12 @@ final class GraveGenerationTests {
     private static final BlockPos POS = new BlockPos(1, 1, 1);
 
     static ServerPlayer serverPlayer(GameTestHelper helper) {
+        return serverPlayer(helper, new GameProfile(UUID.randomUUID(), "grave-test"));
+    }
+
+    static ServerPlayer serverPlayer(GameTestHelper helper, GameProfile profile) {
         var level = helper.getLevel();
-        var player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "grave-test"),
-                ClientInformation.createDefault());
+        var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault());
         // FakePlayer overrides die and awardStat. Use only its packet sink.
         player.connection = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "grave-net")).connection;
         return player;
