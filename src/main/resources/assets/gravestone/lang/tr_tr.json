@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "Mezar Taşları",
+
+  "item.gravestone.chisel": "Mezar Taşı Keskisi",
+
+  "block.gravestone.grave_stone": "Mezar Taşı",
+  "block.gravestone.cross": "Haç",
+  "block.gravestone.obelisk": "Dikilitaş",
+  "block.gravestone.celtic_cross": "Kelt Haçı",
+  "block.gravestone.grave_plate": "Mezar Levhası",
+  "block.gravestone.dog_grave_stone": "Köpek Mezar Taşı",
+  "block.gravestone.cat_grave_stone": "Kedi Mezar Taşı",
+  "block.gravestone.horse_grave_stone": "At Mezar Taşı",
+  "block.gravestone.villager_grave_stone": "Köylü Mezar Taşı",
+
+  "item.grave.age": "Yaşam süresi:",
+  "item.grave.days": "gün",
+
+  "grave.cant_be_looted": "Bu mezarı yağmalayamazsın!",
+
+  "gravestone.material.title": "Malzeme:",
+
+  "gui.gravestone.take_all": "Tümünü al",
+  "gui.gravestone.chisel.title" : "Mezar taşına yazılacak yeni metni gir:",
+
+  "enchantment.gravestone.soulbound": "Ruh Bağı",
+
+  "advancement.gravestone.press_f": "Saygını göstermek için F'ye bas",
+  "advancement.gravestone.press_f.desc": "Bir mezara çiçek bırak.",
+  "advancement.gravestone.proper_burial": "Onurlu Bir Defin",
+  "advancement.gravestone.proper_burial.desc": "Bir mezar taşı yerleştir.",
+  "advancement.gravestone.last_words": "Son Sözler",
+  "advancement.gravestone.last_words.desc": "Bir mezar taşına yazı kazı.",
+  "advancement.gravestone.faithful_to_the_end": "Sonuna Kadar Sadık",
+  "advancement.gravestone.faithful_to_the_end.desc": "İyi bir köpektin. Seni asla unutmayacağız.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Ölüler Zümrüt Ticareti Yapmaz",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Bu köylü artık stoklarını yenilemeyecek.",
+  "advancement.gravestone.tomb_raider": "Mezar Soyguncusu",
+  "advancement.gravestone.tomb_raider.desc": "Kürekle bir mezardan eşya çıkar.",
+  "advancement.gravestone.this_is_fine": "Her Şey Yolunda",
+  "advancement.gravestone.this_is_fine.desc": "Sorun yok, her şey düzelecek. Lavın içinde bile.",
+  "advancement.gravestone.void_insurance": "Boşluk Sigortası",
+  "advancement.gravestone.void_insurance.desc": "Boşluk bile geride bir şeyler bırakır.",
+  "advancement.gravestone.soulbound": "Ruh Bağı",
+  "advancement.gravestone.soulbound.desc": "Bazı şeyler ölümden sonra bile seninle kalır."
+}
