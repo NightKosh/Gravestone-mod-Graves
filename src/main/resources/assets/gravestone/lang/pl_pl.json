@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "Nagrobki",
+
+  "item.gravestone.chisel": "Dłuto kamieniarskie",
+
+  "block.gravestone.grave_stone": "Nagrobek",
+  "block.gravestone.cross": "Krzyż",
+  "block.gravestone.obelisk": "Obelisk",
+  "block.gravestone.celtic_cross": "Krzyż celtycki",
+  "block.gravestone.grave_plate": "Płyta nagrobna",
+  "block.gravestone.dog_grave_stone": "Nagrobek psa",
+  "block.gravestone.cat_grave_stone": "Nagrobek kota",
+  "block.gravestone.horse_grave_stone": "Nagrobek konia",
+  "block.gravestone.villager_grave_stone": "Nagrobek osadnika",
+
+  "item.grave.age": "Długość życia:",
+  "item.grave.days": "dni",
+
+  "grave.cant_be_looted": "Nie możesz ograbić tego grobu!",
+
+  "gravestone.material.title": "Materiał:",
+
+  "gui.gravestone.take_all": "Zabierz wszystko",
+  "gui.gravestone.chisel.title" : "Wpisz nowy tekst na nagrobku:",
+
+  "enchantment.gravestone.soulbound": "Więź duszy",
+
+  "advancement.gravestone.press_f": "Naciśnij F, by oddać hołd",
+  "advancement.gravestone.press_f.desc": "Połóż kwiat na grobie.",
+  "advancement.gravestone.proper_burial": "Godny pochówek",
+  "advancement.gravestone.proper_burial.desc": "Postaw nagrobek.",
+  "advancement.gravestone.last_words": "Ostatnie słowa",
+  "advancement.gravestone.last_words.desc": "Wyryj napis na nagrobku.",
+  "advancement.gravestone.faithful_to_the_end": "Wierny do końca",
+  "advancement.gravestone.faithful_to_the_end.desc": "Dobry piesek. Nigdy cię nie zapomnimy.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Umarli nie handlują szmaragdami",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Ten osadnik już nie uzupełni zapasów.",
+  "advancement.gravestone.tomb_raider": "Rabuś grobów",
+  "advancement.gravestone.tomb_raider.desc": "Wydobądź przedmioty z grobu za pomocą łopaty.",
+  "advancement.gravestone.this_is_fine": "Wszystko w porządku",
+  "advancement.gravestone.this_is_fine.desc": "Spokojnie, wszystko będzie dobrze. Nawet w lawie.",
+  "advancement.gravestone.void_insurance": "Ubezpieczenie od otchłani",
+  "advancement.gravestone.void_insurance.desc": "Nawet otchłań coś po sobie zostawia.",
+  "advancement.gravestone.soulbound": "Więź duszy",
+  "advancement.gravestone.soulbound.desc": "Niektóre rzeczy zostają z tobą nawet po śmierci."
+}
