@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "墓碑",
+
+  "item.gravestone.chisel": "墓碑鑿刀",
+
+  "block.gravestone.grave_stone": "墓碑",
+  "block.gravestone.cross": "十字架",
+  "block.gravestone.obelisk": "方尖碑",
+  "block.gravestone.celtic_cross": "凱爾特十字架",
+  "block.gravestone.grave_plate": "平板墓碑",
+  "block.gravestone.dog_grave_stone": "狗的墓碑",
+  "block.gravestone.cat_grave_stone": "貓的墓碑",
+  "block.gravestone.horse_grave_stone": "馬的墓碑",
+  "block.gravestone.villager_grave_stone": "村民的墓碑",
+
+  "item.grave.age": "存活時間：",
+  "item.grave.days": "天",
+
+  "grave.cant_be_looted": "你無法拿取這座墳墓裡的物品！",
+
+  "gravestone.material.title": "材質：",
+
+  "gui.gravestone.take_all": "全部拿取",
+  "gui.gravestone.chisel.title" : "請輸入新的碑文：",
+
+  "enchantment.gravestone.soulbound": "靈魂綁定",
+
+  "advancement.gravestone.press_f": "按 F 致敬",
+  "advancement.gravestone.press_f.desc": "在墳墓上獻一朵花。",
+  "advancement.gravestone.proper_burial": "風光下葬",
+  "advancement.gravestone.proper_burial.desc": "放置一座墓碑。",
+  "advancement.gravestone.last_words": "最後的話",
+  "advancement.gravestone.last_words.desc": "在墓碑上刻下留言。",
+  "advancement.gravestone.faithful_to_the_end": "至死忠誠",
+  "advancement.gravestone.faithful_to_the_end.desc": "好狗狗，我們永遠不會忘記你。",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "死人不做綠寶石生意",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "這位村民再也不會補貨了。",
+  "advancement.gravestone.tomb_raider": "盜墓者",
+  "advancement.gravestone.tomb_raider.desc": "用鏟子取出墳墓裡的物品。",
+  "advancement.gravestone.this_is_fine": "一切安好",
+  "advancement.gravestone.this_is_fine.desc": "沒事的，一切都會好起來。即使身在熔岩中也一樣。",
+  "advancement.gravestone.void_insurance": "虛空保險",
+  "advancement.gravestone.void_insurance.desc": "就連虛空也會留下一些東西。",
+  "advancement.gravestone.soulbound": "靈魂綁定",
+  "advancement.gravestone.soulbound.desc": "有些東西即使在你死後也會伴隨著你。"
+}
