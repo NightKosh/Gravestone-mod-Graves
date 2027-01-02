@@ -1,11 +1,11 @@
 package nightkosh.gravestone.core.event;
 
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -18,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -165,36 +166,46 @@ public class GSEventsHandler {
         }
     }
 
+    private static boolean isTamedPet(LivingEntity entity) {
+        return entity instanceof Wolf wolf && wolf.isTame() ||
+                entity instanceof Cat cat && cat.isTame() ||
+                entity instanceof AbstractHorse horse && horse.isTamed();
+    }
+
     @SubscribeEvent
     public static void entityJoinWorldEvent(EntityJoinLevelEvent event) {
-        if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof LivingEntity entity) {
-            if (entity instanceof Villager ||
-                    entity instanceof Wolf ||
-                    entity instanceof Cat ||
-                    entity instanceof Horse) {
-                if (GSConfigs.DEBUG_MODE.get()) {
-                    LOGGER.info("EntityJoinLevelEvent event triggered for villager, wolf, cat or horse ({})",
-                            entity.getScoreboardName());
+        if (event.getLevel() instanceof ServerLevel &&
+                event.getEntity() instanceof LivingEntity entity &&
+                isTamedPet(entity)) {
+            MobHandler.setMobSpawnTime(entity);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onAnimalTame(AnimalTameEvent event) {
+        var animal = event.getAnimal();
+        if (animal.level() instanceof ServerLevel level &&
+                (animal instanceof Wolf ||
+                        animal instanceof Cat ||
+                        animal instanceof AbstractHorse)) {
+            var server = level.getServer();
+            long time = level.getGameTime();
+            server.schedule(new TickTask(server.getTickCount(), () -> {
+                if (!event.isCanceled() && animal.isAlive() && isTamedPet(animal)) {
+                    MobHandler.recordTaming(animal, time);
                 }
-                MobHandler.setMobSpawnTime(entity);
-            }
+            }));
         }
     }
 
     @SubscribeEvent
     public static void entityLeaveLevelEvent(EntityLeaveLevelEvent event) {
-        if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof LivingEntity entity) {
-            if (!entity.isAlive() &&
-                    (entity instanceof Villager ||
-                    entity instanceof Wolf ||
-                    entity instanceof Cat ||
-                    entity instanceof Horse)) {
-                if (GSConfigs.DEBUG_MODE.get()) {
-                    LOGGER.info("EntityLeaveLevelEvent event triggered for villager, wolf, cat or horse ({})",
-                            entity.getScoreboardName());
-                }
-                MobHandler.removeSpawnTime(entity);
-            }
+        if (event.getLevel() instanceof ServerLevel &&
+                event.getEntity() instanceof LivingEntity entity &&
+                entity.getRemovalReason() != null &&
+                entity.getRemovalReason().shouldDestroy() &&
+                isTamedPet(entity)) {
+            MobHandler.removeSpawnTime(entity);
         }
     }
 

@@ -148,8 +148,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             items.addAll(additionalItems.addItems(villager, damageSource));
         }
 
-        long spawnTime = MobHandler.getAndRemoveSpawnTime(villager);
-        if (createGrave(villager, damageSource, items, GraveGenerationHelper.EnumGraveTypeByEntity.VILLAGERS_GRAVES, spawnTime)) {
+        if (createGrave(villager, damageSource, items, EnumGraveTypeByEntity.VILLAGERS_GRAVES, villager.level().getGameTime())) {
             // graves successfully created, discard all original items to prevent duplication
             drops.forEach(Entity::discard);
         }
@@ -219,9 +218,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
     public static boolean createGrave(
             LivingEntity entity, DamageSource damageSource, List<ItemStack> items,
             EnumGraveTypeByEntity graveTypeByEntity, long spawnTime) {
-        if (isInRestrictedArea(entity)) {
-            return false;
-        } else {
+        if (!isInRestrictedArea(entity)) {
             int age = (int) (entity.level().getGameTime() - spawnTime) / 24000;
             var pos = entity.blockPosition();
             var graveInfo = getGraveOnDeath(entity.level(), pos, entity, graveTypeByEntity, items, age, damageSource);
@@ -235,6 +232,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
 
             return createOnDeath(entity, entity.level(), pos, deathMessageJson, items, age, graveInfo, damageSource);
         }
+        return false;
     }
 
     public static boolean createCustomGrave(LivingEntity entity, LivingDropsEvent event, ICustomEntityDeathHandler deathHandler) {

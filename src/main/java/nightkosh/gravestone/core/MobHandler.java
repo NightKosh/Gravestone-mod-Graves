@@ -77,8 +77,14 @@ public class MobHandler {
                     entity.level().getGameTime(), entity.getScoreboardName(), uuid);
         }
 
-        MOBS_SPAWN_TIME.putIfAbsent(uuid, entity.level().getGameTime());
-        saveMobsSpawnTime(entity.level());
+        if (MOBS_SPAWN_TIME.putIfAbsent(uuid, entity.level().getGameTime()) == null) {
+            saveMobsSpawnTime(entity.level());
+        }
+    }
+
+    public static void recordTaming(LivingEntity pet, long time) {
+        MOBS_SPAWN_TIME.put(pet.getUUID(), time);
+        saveMobsSpawnTime(pet.level());
     }
 
     public static void loadMobsSpawnTime(Level level, Path worldDir) {
