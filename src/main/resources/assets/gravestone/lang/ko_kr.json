@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "묘비",
+
+  "item.gravestone.chisel": "묘비용 끌",
+
+  "block.gravestone.grave_stone": "묘비",
+  "block.gravestone.cross": "십자가",
+  "block.gravestone.obelisk": "오벨리스크",
+  "block.gravestone.celtic_cross": "켈트 십자가",
+  "block.gravestone.grave_plate": "묘판",
+  "block.gravestone.dog_grave_stone": "개의 묘비",
+  "block.gravestone.cat_grave_stone": "고양이의 묘비",
+  "block.gravestone.horse_grave_stone": "말의 묘비",
+  "block.gravestone.villager_grave_stone": "주민의 묘비",
+
+  "item.grave.age": "생존 기간:",
+  "item.grave.days": "일",
+
+  "grave.cant_be_looted": "이 무덤에서는 아이템을 가져갈 수 없습니다!",
+
+  "gravestone.material.title": "재료:",
+
+  "gui.gravestone.take_all": "모두 가져가기",
+  "gui.gravestone.chisel.title" : "새 비문을 입력하세요:",
+
+  "enchantment.gravestone.soulbound": "영혼 귀속",
+
+  "advancement.gravestone.press_f": "F를 눌러 조의를 표하세요",
+  "advancement.gravestone.press_f.desc": "무덤에 꽃을 바치세요.",
+  "advancement.gravestone.proper_burial": "정중한 장례식",
+  "advancement.gravestone.proper_burial.desc": "묘비를 설치하세요.",
+  "advancement.gravestone.last_words": "마지막 말",
+  "advancement.gravestone.last_words.desc": "묘비에 글을 새기세요.",
+  "advancement.gravestone.faithful_to_the_end": "마지막까지 충직한 친구",
+  "advancement.gravestone.faithful_to_the_end.desc": "착한 강아지였어. 영원히 잊지 않을게.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "죽은 자는 에메랄드로 거래하지 않는다",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "이 주민은 더 이상 재고를 채우지 않습니다.",
+  "advancement.gravestone.tomb_raider": "도굴꾼",
+  "advancement.gravestone.tomb_raider.desc": "삽으로 무덤에서 아이템을 꺼내세요.",
+  "advancement.gravestone.this_is_fine": "다 괜찮아",
+  "advancement.gravestone.this_is_fine.desc": "괜찮아, 다 잘될 거야. 용암 속에서도.",
+  "advancement.gravestone.void_insurance": "공허 보험",
+  "advancement.gravestone.void_insurance.desc": "공허조차 무언가를 남깁니다.",
+  "advancement.gravestone.soulbound": "영혼 귀속",
+  "advancement.gravestone.soulbound.desc": "죽음 이후에도 함께하는 것들이 있습니다."
+}
