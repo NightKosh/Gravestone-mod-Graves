@@ -9,6 +9,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -61,8 +63,6 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
 
     public static final IGraveStoneHelper INSTANCE = new GraveGenerationHelper();
 
-    protected static final Random rand = new Random();
-
     public enum EnumGraveTypeByEntity {
         ALL_GRAVES,
         PLAYER_GRAVES,
@@ -79,13 +79,14 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
     private static final List<EnumGraveType> GENERATED_CAT_GRAVES_TYPES = List.of(EnumGraveType.CAT_GRAVE_STONE);
     private static final List<EnumGraveType> GENERATED_HORSE_GRAVES_TYPES = List.of(EnumGraveType.HORSE_GRAVE_STONE);
 
-    public static void createPlayerGrave(Player player, Collection<ItemEntity> drops, DamageSource damageSource, long spawnTime) {
+    public static void createPlayerGrave(ServerLevel level, ServerPlayer player, Collection<ItemEntity> drops, DamageSource damageSource) {
         if (isInRestrictedArea(player)) {
             return;
         }
-        if (player.level() instanceof ServerLevel server && !server.getGameRules().get(GameRules.KEEP_INVENTORY) &&
+        int age = player.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_DEATH)) / 24000;
+        if (!level.getGameRules().get(GameRules.KEEP_INVENTORY) &&
                 GSConfigs.GRAVE_ITEMS_COUNT.get() > 0) {
-            List<ItemStack> items = new ArrayList<>(41);
+            var items = new ArrayList<ItemStack>(41);
 
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Player {} has {} items.", player.getScoreboardName(), drops.size());
@@ -129,7 +130,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             }
 
             if (GSConfigs.GENERATE_EMPTY_PLAYER_GRAVES.get() || !items.isEmpty()) {
-                if (createGrave(player, damageSource, items, EnumGraveTypeByEntity.PLAYER_GRAVES, spawnTime)) {
+                if (createGraveWithAge(player, damageSource, items, EnumGraveTypeByEntity.PLAYER_GRAVES, age)) {
                     // graves successfully created, discard all original items to prevent duplication
                     drops.forEach(Entity::discard);
                 }
@@ -138,7 +139,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Going to create empty grave.");
             }
-            createGrave(player, damageSource, null, EnumGraveTypeByEntity.PLAYER_GRAVES, spawnTime);
+            createGraveWithAge(player, damageSource, null, EnumGraveTypeByEntity.PLAYER_GRAVES, age);
         }
     }
 
@@ -148,7 +149,7 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             items.addAll(additionalItems.addItems(villager, damageSource));
         }
 
-        if (createGrave(villager, damageSource, items, EnumGraveTypeByEntity.VILLAGERS_GRAVES, villager.level().getGameTime())) {
+        if (createGraveWithAge(villager, damageSource, items, EnumGraveTypeByEntity.VILLAGERS_GRAVES, 0)) {
             // graves successfully created, discard all original items to prevent duplication
             drops.forEach(Entity::discard);
         }
@@ -218,8 +219,14 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
     public static boolean createGrave(
             LivingEntity entity, DamageSource damageSource, List<ItemStack> items,
             EnumGraveTypeByEntity graveTypeByEntity, long spawnTime) {
+        return createGraveWithAge(entity, damageSource, items, graveTypeByEntity,
+                (int) ((entity.level().getGameTime() - spawnTime) / 24000));
+    }
+
+    private static boolean createGraveWithAge(
+            LivingEntity entity, DamageSource damageSource, List<ItemStack> items,
+            EnumGraveTypeByEntity graveTypeByEntity, int age) {
         if (!isInRestrictedArea(entity)) {
-            int age = (int) (entity.level().getGameTime() - spawnTime) / 24000;
             var pos = entity.blockPosition();
             var graveInfo = getGraveOnDeath(entity.level(), pos, entity, graveTypeByEntity, items, age, damageSource);
 

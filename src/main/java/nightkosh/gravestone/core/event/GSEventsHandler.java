@@ -2,6 +2,7 @@ package nightkosh.gravestone.core.event;
 
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
@@ -83,9 +84,11 @@ public class GSEventsHandler {
                 return;
             }
 
-            if (GSConfigs.GENERATE_PLAYER_GRAVES.get() && event.getEntity() instanceof Player player) {
+            if (GSConfigs.GENERATE_PLAYER_GRAVES.get() &&
+                    event.getEntity() instanceof ServerPlayer player &&
+                    player.level() instanceof ServerLevel level) {
                 if (!GSConfigs.PLAYER_GRAVES_DIMENSIONAL_BLACKLIST.get().contains(
-                        player.level().dimension().identifier().toString())) {
+                        level.dimension().identifier().toString())) {
                     for (var playerDeathHandler : APIGraveGeneration.PLAYER_DEATH_HANDLERS) {
                         if (playerDeathHandler.cancelGraveGeneration(player, event.getSource())) {
                             if (GSConfigs.DEBUG_MODE.get()) {
@@ -96,11 +99,11 @@ public class GSEventsHandler {
                     }
 
                     if (event.getSource().is(DamageTypes.LAVA)) {
-                        AdvancementsHelper.giveAdvancement(player, player.level(), GSAdvancements.THIS_IS_FINE);
+                        AdvancementsHelper.giveAdvancement(player, level, GSAdvancements.THIS_IS_FINE);
                     } else if (event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD)) {
-                        AdvancementsHelper.giveAdvancement(player, player.level(), GSAdvancements.VOID_INSURANCE);
+                        AdvancementsHelper.giveAdvancement(player, level, GSAdvancements.VOID_INSURANCE);
                     }
-                    GraveGenerationHelper.createPlayerGrave(player, event.getDrops(), event.getSource(), MobHandler.getAndRemoveSpawnTime(player));
+                    GraveGenerationHelper.createPlayerGrave(level, player, event.getDrops(), event.getSource());
                 } else {
                     LOGGER.info("Grave generation for {} cancelled by PlayerGravesDimensionalBlackList in {} at {}",
                             player.getScoreboardName(), player.level().dimension().identifier(), player.blockPosition().toShortString());
@@ -220,26 +223,6 @@ public class GSEventsHandler {
             var worldPath = serverLevel.getServer().getWorldPath(LevelResource.ROOT);
             MobHandler.loadMobsSpawnTime(serverLevel, worldPath);
             GravesLogger.setWorldDirectory(worldPath);
-        }
-    }
-
-    @SubscribeEvent
-    public static void playerLoggedInEvent(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!event.getEntity().level().isClientSide()) {
-            if (GSConfigs.DEBUG_MODE.get()) {
-                LOGGER.info("PlayerEvent.PlayerLoggedInEvent triggered for {}", event.getEntity().getScoreboardName());
-            }
-            MobHandler.setMobSpawnTime(event.getEntity());
-        }
-    }
-
-    @SubscribeEvent
-    public static void playerRespawnInEvent(PlayerEvent.PlayerRespawnEvent event) {
-        if (!event.getEntity().level().isClientSide()) {
-            if (GSConfigs.DEBUG_MODE.get()) {
-                LOGGER.info("PlayerEvent.PlayerRespawnEvent triggered for {}", event.getEntity().getScoreboardName());
-            }
-            MobHandler.setMobSpawnTime(event.getEntity());
         }
     }
 
