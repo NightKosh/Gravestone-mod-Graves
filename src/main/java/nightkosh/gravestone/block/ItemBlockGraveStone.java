@@ -38,22 +38,7 @@ public class ItemBlockGraveStone extends BlockItem {
     @Nonnull
     @Override
     public Component getName(@Nonnull ItemStack stack) {
-        return Component.translatable(keyFor(graveType));
-    }
-
-    private static String keyFor(EnumGraveType graveType) {
-        return switch (graveType) {
-            case GRAVE_STONE -> "block.gravestone.grave_stone";
-            case GRAVE_PLATE -> "block.gravestone.grave_plate";
-            case CROSS -> "block.gravestone.cross";
-            case OBELISK -> "block.gravestone.obelisk";
-            case CELTIC_CROSS -> "block.gravestone.celtic_cross";
-            case DOG_GRAVE_STONE -> "block.gravestone.dog_grave_stone";
-            case CAT_GRAVE_STONE -> "block.gravestone.cat_grave_stone";
-            case HORSE_GRAVE_STONE -> "block.gravestone.horse_grave_stone";
-            case VILLAGER_GRAVE_STONE -> "block.gravestone.villager_grave_stone";
-            default -> "block.gravestone.grave_stone";
-        };
+        return Component.translatable("block.gravestone." + graveType.getSerializedName());
     }
 
     @Override
