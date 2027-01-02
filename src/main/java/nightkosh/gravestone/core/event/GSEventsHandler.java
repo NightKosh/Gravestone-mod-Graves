@@ -185,10 +185,10 @@ public class GSEventsHandler {
     public static void entityLeaveLevelEvent(EntityLeaveLevelEvent event) {
         if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof LivingEntity entity) {
             if (!entity.isAlive() &&
-                    entity instanceof Villager ||
+                    (entity instanceof Villager ||
                     entity instanceof Wolf ||
                     entity instanceof Cat ||
-                    entity instanceof Horse) {
+                    entity instanceof Horse)) {
                 if (GSConfigs.DEBUG_MODE.get()) {
                     LOGGER.info("EntityLeaveLevelEvent event triggered for villager, wolf, cat or horse ({})",
                             entity.getScoreboardName());
