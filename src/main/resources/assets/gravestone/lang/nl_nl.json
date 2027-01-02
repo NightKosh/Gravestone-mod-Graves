@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "Grafstenen",
+
+  "item.gravestone.chisel": "Grafsteenbeitel",
+
+  "block.gravestone.grave_stone": "Grafsteen",
+  "block.gravestone.cross": "Kruis",
+  "block.gravestone.obelisk": "Obelisk",
+  "block.gravestone.celtic_cross": "Keltisch kruis",
+  "block.gravestone.grave_plate": "Grafzerk",
+  "block.gravestone.dog_grave_stone": "Grafsteen voor een hond",
+  "block.gravestone.cat_grave_stone": "Grafsteen voor een kat",
+  "block.gravestone.horse_grave_stone": "Grafsteen voor een paard",
+  "block.gravestone.villager_grave_stone": "Grafsteen voor een dorpeling",
+
+  "item.grave.age": "Levensduur:",
+  "item.grave.days": "dagen",
+
+  "grave.cant_be_looted": "Je kunt dit graf niet plunderen!",
+
+  "gravestone.material.title": "Materiaal:",
+
+  "gui.gravestone.take_all": "Alles pakken",
+  "gui.gravestone.chisel.title" : "Voer de nieuwe tekst voor de grafsteen in:",
+
+  "enchantment.gravestone.soulbound": "Zielsgebonden",
+
+  "advancement.gravestone.press_f": "Druk op F om je respect te betuigen",
+  "advancement.gravestone.press_f.desc": "Leg een bloem op een graf.",
+  "advancement.gravestone.proper_burial": "Een waardige begrafenis",
+  "advancement.gravestone.proper_burial.desc": "Plaats een grafsteen.",
+  "advancement.gravestone.last_words": "Laatste woorden",
+  "advancement.gravestone.last_words.desc": "Beitel een boodschap in een grafsteen.",
+  "advancement.gravestone.faithful_to_the_end": "Trouw tot het einde",
+  "advancement.gravestone.faithful_to_the_end.desc": "Een brave hond, voor altijd in ons hart.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Doden handelen niet in smaragden",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Deze dorpeling vult zijn voorraad nooit meer aan.",
+  "advancement.gravestone.tomb_raider": "Grafrover",
+  "advancement.gravestone.tomb_raider.desc": "Haal met een schep voorwerpen uit een graf.",
+  "advancement.gravestone.this_is_fine": "Alles gaat prima",
+  "advancement.gravestone.this_is_fine.desc": "Rustig maar, alles komt goed. Zelfs in lava.",
+  "advancement.gravestone.void_insurance": "Verzekerd tegen de leegte",
+  "advancement.gravestone.void_insurance.desc": "Zelfs de leegte laat iets achter.",
+  "advancement.gravestone.soulbound": "Zielsgebonden",
+  "advancement.gravestone.soulbound.desc": "Sommige dingen blijven je zelfs na de dood bij."
+}
