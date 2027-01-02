@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "Sírkövek",
+
+  "item.gravestone.chisel": "Sírkővéső",
+
+  "block.gravestone.grave_stone": "Sírkő",
+  "block.gravestone.cross": "Kereszt",
+  "block.gravestone.obelisk": "Obeliszk",
+  "block.gravestone.celtic_cross": "Kelta kereszt",
+  "block.gravestone.grave_plate": "Sírlap",
+  "block.gravestone.dog_grave_stone": "Kutya sírköve",
+  "block.gravestone.cat_grave_stone": "Macska sírköve",
+  "block.gravestone.horse_grave_stone": "Ló sírköve",
+  "block.gravestone.villager_grave_stone": "Falusi sírköve",
+
+  "item.grave.age": "Élettartam:",
+  "item.grave.days": "nap",
+
+  "grave.cant_be_looted": "Ezt a sírt nem foszthatod ki!",
+
+  "gravestone.material.title": "Anyag:",
+
+  "gui.gravestone.take_all": "Mindet elveszem",
+  "gui.gravestone.chisel.title" : "Írd be az új sírfeliratot:",
+
+  "enchantment.gravestone.soulbound": "Lélekkötés",
+
+  "advancement.gravestone.press_f": "Nyomd meg az F-et a tiszteletadásért",
+  "advancement.gravestone.press_f.desc": "Helyezz egy virágot egy sírra.",
+  "advancement.gravestone.proper_burial": "Méltó temetés",
+  "advancement.gravestone.proper_burial.desc": "Állíts egy sírkövet.",
+  "advancement.gravestone.last_words": "Utolsó szavak",
+  "advancement.gravestone.last_words.desc": "Véss egy üzenetet egy sírkőbe.",
+  "advancement.gravestone.faithful_to_the_end": "Mindvégig hűséges",
+  "advancement.gravestone.faithful_to_the_end.desc": "Jó kutya voltál. Sosem felejtünk el.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "A holtak nem kereskednek smaragddal",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Ez a falusi már nem tölti fel a készleteit.",
+  "advancement.gravestone.tomb_raider": "Sírrabló",
+  "advancement.gravestone.tomb_raider.desc": "Áss ki tárgyakat egy sírból ásóval.",
+  "advancement.gravestone.this_is_fine": "Minden rendben",
+  "advancement.gravestone.this_is_fine.desc": "Semmi baj, minden rendben lesz. Még a lávában is.",
+  "advancement.gravestone.void_insurance": "Biztosítás az űr ellen",
+  "advancement.gravestone.void_insurance.desc": "Még az űr is hagy maga után valamit.",
+  "advancement.gravestone.soulbound": "Lélekkötés",
+  "advancement.gravestone.soulbound.desc": "Vannak dolgok, amik még a halál után is veled maradnak."
+}
