@@ -30,7 +30,7 @@ public final class LocalizationTests {
                     helper.assertTrue(value != null &&
                             value.isJsonPrimitive() &&
                             value.getAsJsonPrimitive().isString() &&
-                            !value.getAsString().isBlank(), 
+                            !value.getAsString().isBlank(),
                             file + ": missing or invalid " + key);
                 }
             }

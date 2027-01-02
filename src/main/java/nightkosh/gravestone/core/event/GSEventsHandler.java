@@ -67,7 +67,7 @@ public class GSEventsHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onPlayerDrops(LivingDropsEvent event) {
+    public static void onLivingDrops(LivingDropsEvent event) {
         if (!event.getEntity().level().isClientSide()) {
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("LivingDropsEvent event triggered");
@@ -105,8 +105,8 @@ public class GSEventsHandler {
                 } else {
                     LOGGER.info("Grave generation for {} cancelled by PlayerGravesDimensionalBlackList in {} at {}",
                             player.getScoreboardName(), player.level().dimension().identifier(), player.blockPosition().toShortString());
-                    return;
                 }
+                return;
             } else if (GSConfigs.GENERATE_VILLAGER_GRAVES.get() && event.getEntity() instanceof Villager villager) {
                 for (var villagerDeathHandler : APIGraveGeneration.VILLAGER_DEATH_HANDLERS) {
                     if (villagerDeathHandler.cancelGraveGeneration(villager, event.getSource())) {
