@@ -54,7 +54,7 @@ public class Backups implements IBackups {
     public void addBackup(Backup backup) {
         if (backup != null) {
             backups.addFirst(backup);
-            if (backups.size() > 5) {
+            if (backups.size() > MAX) {
                 backups.removeLast();
             }
         }
