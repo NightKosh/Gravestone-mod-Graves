@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.config.ConfigsHelper;
 import nightkosh.gravestone.core.config.GSConfigs;
@@ -119,6 +120,40 @@ final class GraveConfigTests {
         checkDrops(helper, List.of(), "", 50, 2);
     }
 
+    static void playerGraveTypes(GameTestHelper helper) {
+        var original = GSConfigs.PLAYER_GRAVE_TYPES.get();
+        try {
+            GSConfigs.PLAYER_GRAVE_TYPES.set(List.of("unknown"));
+            helper.assertTrue(GSConfigs.getPlayerGraveTypes().equals(GSConfigs.DEFAULT_PLAYER_TYPES), "Missing fallback");
+            GSConfigs.PLAYER_GRAVE_TYPES.set(List.of("OBELISK", "obelisk", "unknown"));
+            helper.assertTrue(GSConfigs.getPlayerGraveTypes().equals(List.of(EnumGraveType.OBELISK)), "Invalid selection");
+            checkDrops(helper, List.of(), "", 100, 5);
+        } finally {
+            GSConfigs.PLAYER_GRAVE_TYPES.set(original);
+        }
+    }
+
+    static void emptyPlayerGraveTypes(GameTestHelper helper) {
+        checkPlayerGraveTypes(helper, List.of(), GSConfigs.DEFAULT_PLAYER_TYPES);
+    }
+
+    static void multiplePlayerGraveTypes(GameTestHelper helper) {
+        checkPlayerGraveTypes(helper, List.of("obelisk", "cross"), List.of(EnumGraveType.OBELISK, EnumGraveType.CROSS));
+    }
+
+    private static void checkPlayerGraveTypes(GameTestHelper helper, List<String> configured, List<EnumGraveType> expected) {
+        var original = GSConfigs.PLAYER_GRAVE_TYPES.get();
+        try {
+            GSConfigs.PLAYER_GRAVE_TYPES.set(configured);
+            var actual = GSConfigs.getPlayerGraveTypes();
+            helper.assertTrue(actual.size() == expected.size() && actual.containsAll(expected),
+                    "Expected player grave types " + expected + ", got " + actual);
+            checkDrops(helper, List.of(), "", 100, 5);
+        } finally {
+            GSConfigs.PLAYER_GRAVE_TYPES.set(original);
+        }
+    }
+
     static void saveAll(GameTestHelper helper) {
         checkDrops(helper, List.of(), "", 100, 5);
     }
@@ -155,6 +190,7 @@ final class GraveConfigTests {
             helper.assertTrue(helper.getLevel().isEmptyBlock(pos), "Unexpected grave at " + pos);
         } else {
             var grave = helper.getBlockEntity(POS, GraveStoneBlockEntity.class);
+            helper.assertTrue(GSConfigs.getPlayerGraveTypes().contains(grave.getGraveType()), "Unexpected player grave type");
             actual.addAll(grave.getInventory().getGraveContent());
             helper.assertTrue(actual.size() == saved, "Expected " + saved + " saved stacks, got " + actual);
         }

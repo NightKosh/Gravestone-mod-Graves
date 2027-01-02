@@ -1,6 +1,8 @@
 package nightkosh.gravestone.core.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import nightkosh.gravestone.api.grave.EnumGraveType;
+
 import java.util.List;
 
 /**
@@ -34,11 +36,37 @@ public class GSConfigs {
 
     public static ModConfigSpec.ConfigValue<Boolean> DEBUG_MODE;
 
+    public static final List<EnumGraveType> DEFAULT_PLAYER_TYPES = List.of(
+            EnumGraveType.GRAVE_STONE,
+            EnumGraveType.CROSS,
+            EnumGraveType.OBELISK,
+            EnumGraveType.CELTIC_CROSS,
+            EnumGraveType.GRAVE_PLATE);
+    public static ModConfigSpec.ConfigValue<List<? extends String>> PLAYER_GRAVE_TYPES;
+
+    public static List<EnumGraveType> getPlayerGraveTypes() {
+        var names = PLAYER_GRAVE_TYPES.get();
+        var types = DEFAULT_PLAYER_TYPES.stream()
+                .filter(type -> names.stream()
+                        .anyMatch(name -> type.getSerializedName().equalsIgnoreCase(name.trim())))
+                .toList();
+        return types.isEmpty() ? DEFAULT_PLAYER_TYPES : types;
+    }
+
     static {
         BUILDER.push("Configs for Gravestone mod - Graves");
 
         CAN_PLACE_GRAVES_EVERY_WHERE = BUILDER.define("AllowToPlaceGravesEveryWhere", false);
         GENERATE_PLAYER_GRAVES = BUILDER.define("GeneratePlayersGraves", true);
+        var playerTypes = DEFAULT_PLAYER_TYPES.stream()
+                .map(EnumGraveType::getSerializedName)
+                .toList();
+        PLAYER_GRAVE_TYPES = BUILDER
+                .comment("Choose randomly from these player grave types. Allowed values: " + String.join(", ", playerTypes),
+                        "If no valid types are listed, all five are used.")
+                .defineList("PlayerGraveTypes", playerTypes,
+                        EnumGraveType.GRAVE_STONE::getSerializedName,
+                        value -> value instanceof String);
         GENERATE_VILLAGER_GRAVES = BUILDER.define("GenerateVillagersGraves", true);
         GENERATE_PET_GRAVES = BUILDER.define("GeneratePetsGraves", true);
         GENERATE_GRAVES_IN_LAVA = BUILDER.define("GenerateGravesInLava", true);
@@ -65,6 +93,7 @@ public class GSConfigs {
                 .defineList(
                         "PlayerGravesDimensionalBlackList",
                         List.of(),
+                        () -> "",
                         o -> o instanceof String
                 );
 

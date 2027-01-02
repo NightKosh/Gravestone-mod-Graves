@@ -74,12 +74,6 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
         HORSE_GRAVES
     }
 
-    private static final List<EnumGraveType> GENERATED_PLAYER_GRAVES_TYPES = List.of(
-            EnumGraveType.GRAVE_STONE,
-            EnumGraveType.CROSS,
-            EnumGraveType.OBELISK,
-            EnumGraveType.CELTIC_CROSS,
-            EnumGraveType.GRAVE_PLATE);
     private static final List<EnumGraveType> GENERATED_VILLAGERS_GRAVES_TYPES = List.of(EnumGraveType.VILLAGER_GRAVE_STONE);
     private static final List<EnumGraveType> GENERATED_DOGS_GRAVES_TYPES = List.of(EnumGraveType.DOG_GRAVE_STONE);
     private static final List<EnumGraveType> GENERATED_CAT_GRAVES_TYPES = List.of(EnumGraveType.CAT_GRAVE_STONE);
@@ -457,8 +451,8 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
             case DOGS_GRAVES -> GENERATED_DOGS_GRAVES_TYPES;
             case CATS_GRAVES -> GENERATED_CAT_GRAVES_TYPES;
             case HORSE_GRAVES -> GENERATED_HORSE_GRAVES_TYPES;
-            case PLAYER_GRAVES -> GENERATED_PLAYER_GRAVES_TYPES;
-            default -> GENERATED_PLAYER_GRAVES_TYPES;
+            case PLAYER_GRAVES -> GSConfigs.getPlayerGraveTypes();
+            default -> GSConfigs.DEFAULT_PLAYER_TYPES;
         };
     }
 
