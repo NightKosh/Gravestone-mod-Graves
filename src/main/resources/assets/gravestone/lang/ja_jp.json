@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "墓石",
+
+  "item.gravestone.chisel": "墓石用のノミ",
+
+  "block.gravestone.grave_stone": "墓石",
+  "block.gravestone.cross": "十字架",
+  "block.gravestone.obelisk": "オベリスク",
+  "block.gravestone.celtic_cross": "ケルト十字架",
+  "block.gravestone.grave_plate": "墓碑銘板",
+  "block.gravestone.dog_grave_stone": "犬の墓石",
+  "block.gravestone.cat_grave_stone": "ネコの墓石",
+  "block.gravestone.horse_grave_stone": "ウマの墓石",
+  "block.gravestone.villager_grave_stone": "村人の墓石",
+
+  "item.grave.age": "生存期間：",
+  "item.grave.days": "日",
+
+  "grave.cant_be_looted": "この墓からアイテムを取り出すことはできません！",
+
+  "gravestone.material.title": "素材：",
+
+  "gui.gravestone.take_all": "すべて取る",
+  "gui.gravestone.chisel.title" : "新しい碑文を入力してください：",
+
+  "enchantment.gravestone.soulbound": "魂の絆",
+
+  "advancement.gravestone.press_f": "Fキーを押して哀悼の意を表す",
+  "advancement.gravestone.press_f.desc": "墓に花を供える。",
+  "advancement.gravestone.proper_burial": "丁重な埋葬",
+  "advancement.gravestone.proper_burial.desc": "墓石を設置する。",
+  "advancement.gravestone.last_words": "最期の言葉",
+  "advancement.gravestone.last_words.desc": "墓石にメッセージを刻む。",
+  "advancement.gravestone.faithful_to_the_end": "最期まで忠実に",
+  "advancement.gravestone.faithful_to_the_end.desc": "いい子だったね。ずっと忘れないよ。",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "死人はエメラルドで取引しない",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "この村人が商品を補充することはもうない。",
+  "advancement.gravestone.tomb_raider": "墓荒らし",
+  "advancement.gravestone.tomb_raider.desc": "シャベルを使って墓からアイテムを取り出す。",
+  "advancement.gravestone.this_is_fine": "何も問題ない",
+  "advancement.gravestone.this_is_fine.desc": "大丈夫、きっとうまくいく。溶岩の中でも。",
+  "advancement.gravestone.void_insurance": "奈落保険",
+  "advancement.gravestone.void_insurance.desc": "奈落でさえ、何かを残してくれる。",
+  "advancement.gravestone.soulbound": "魂の絆",
+  "advancement.gravestone.soulbound.desc": "死んでも手元に残るものがある。"
+}
