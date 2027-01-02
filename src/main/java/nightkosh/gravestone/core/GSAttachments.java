@@ -1,5 +1,7 @@
 package nightkosh.gravestone.core;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.bus.api.IEventBus;
@@ -22,21 +24,23 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class GSBackups {
-
-    private GSBackups() {
-    }
+public final class GSAttachments {
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
+
+    public static final Supplier<AttachmentType<Long>> TAMED_AT =
+            ATTACHMENT_TYPES.register("tamed_at", () ->
+                    AttachmentType.builder(holder -> ((LivingEntity) holder).level().getGameTime())
+                            .serialize(Codec.LONG.fieldOf("time"))
+                            .build());
 
     public static final Supplier<AttachmentType<Backups>> BACKUPS =
             ATTACHMENT_TYPES.register("backups", () ->
                     AttachmentType.builder(holder -> new Backups())
                             .serialize(new BackupsSerializer())
                             .copyOnDeath()
-                            .build()
-            );
+                            .build());
 
     private static final class BackupsSerializer implements IAttachmentSerializer<Backups> {
 

@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-import nightkosh.gravestone.core.GSBackups;
+import nightkosh.gravestone.core.GSAttachments;
 
 /**
  * GraveStone mod
@@ -35,7 +35,7 @@ public class CommandGravePosition {
         }
 
         final String playerName = player.getScoreboardName();
-        var backups = player.getData(GSBackups.BACKUPS.get());
+        var backups = player.getData(GSAttachments.BACKUPS.get());
         if (backups.getBackups().isEmpty()) {
             src.sendSuccess(() -> Component.literal("Backups not found"), false);
             return 1;

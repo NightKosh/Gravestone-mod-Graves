@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-import nightkosh.gravestone.core.GSBackups;
+import nightkosh.gravestone.core.GSAttachments;
 import nightkosh.gravestone.gui.container.GraveInventory;
 
 /**
@@ -25,7 +25,7 @@ public class CommandRestoreItems {
 
     private static int execute(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
         var src = ctx.getSource();
-        var backups = player.getData(GSBackups.BACKUPS.get());
+        var backups = player.getData(GSAttachments.BACKUPS.get());
 
         if (backups.getBackups().isEmpty()) {
             src.sendSuccess(() -> Component.literal("Backups not found"), false);

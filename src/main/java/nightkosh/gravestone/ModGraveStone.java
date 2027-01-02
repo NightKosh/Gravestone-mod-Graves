@@ -44,7 +44,7 @@ public class ModGraveStone {
         GSBlockEntities.register(eventBus);
         GSMenus.register(eventBus);
 
-        GSBackups.register(eventBus);
+        GSAttachments.register(eventBus);
 
         GraveStoneAPI.graveStone = gravestoneHelper;
         GraveStoneAPI.graveGenerationAtDeath = apiGraveGeneration;

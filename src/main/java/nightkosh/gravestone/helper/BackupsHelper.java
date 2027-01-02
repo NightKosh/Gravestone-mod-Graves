@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.capability.Backup;
-import nightkosh.gravestone.core.GSBackups;
+import nightkosh.gravestone.core.GSAttachments;
 import nightkosh.gravestone.capability.Backups;
 import nightkosh.gravestone.core.config.GSConfigs;
 
@@ -27,7 +27,7 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
 public class BackupsHelper {
 
     public static Backups getBackups(Player player) {
-        return player.getData(GSBackups.BACKUPS.get());
+        return player.getData(GSAttachments.BACKUPS.get());
     }
 
     public static Deque<Backup> getBackupsCopy(Player player) {
@@ -41,9 +41,9 @@ public class BackupsHelper {
 
     public static void clonePlayer(Player oldPlayer, Player newPlayer) {
         try {
-            var oldBackups = oldPlayer.getData(GSBackups.BACKUPS.get());
+            var oldBackups = oldPlayer.getData(GSAttachments.BACKUPS.get());
 
-            var newBackups = newPlayer.getData(GSBackups.BACKUPS.get());
+            var newBackups = newPlayer.getData(GSAttachments.BACKUPS.get());
 
             if (GSConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Creating player {} backup ", oldPlayer.getScoreboardName());

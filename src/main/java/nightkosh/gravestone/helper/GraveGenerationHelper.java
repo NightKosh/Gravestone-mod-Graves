@@ -40,7 +40,7 @@ import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSBlocks;
-import nightkosh.gravestone.core.MobHandler;
+import nightkosh.gravestone.core.GSAttachments;
 import nightkosh.gravestone.core.config.ConfigsHelper;
 import nightkosh.gravestone.core.config.GSConfigs;
 import nightkosh.gravestone.gui.container.GraveInventory;
@@ -162,8 +162,9 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 items.addAll(additionalItems.addItems(dog, damageSource));
             }
 
-            long spawnTime = MobHandler.getAndRemoveSpawnTime(dog);
-            if (createGrave(dog, damageSource, items, EnumGraveTypeByEntity.DOGS_GRAVES, spawnTime)) {
+            if (createGrave(dog, damageSource, items,
+                    EnumGraveTypeByEntity.DOGS_GRAVES,
+                    dog.getData(GSAttachments.TAMED_AT.get()))) {
                 // graves successfully created, discard all original items to prevent duplication
                 drops.forEach(Entity::discard);
             }
@@ -177,8 +178,9 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 items.addAll(additionalItems.addItems(cat, damageSource));
             }
 
-            long spawnTime = MobHandler.getAndRemoveSpawnTime(cat);
-            if (createGrave(cat, damageSource, items, EnumGraveTypeByEntity.CATS_GRAVES, spawnTime)) {
+            if (createGrave(cat, damageSource, items,
+                    EnumGraveTypeByEntity.CATS_GRAVES,
+                    cat.getData(GSAttachments.TAMED_AT.get()))) {
                 // graves successfully created, discard all original items to prevent duplication
                 drops.forEach(Entity::discard);
             }
@@ -193,8 +195,9 @@ public class GraveGenerationHelper implements IGraveStoneHelper {
                 items.addAll(additionalItems.addItems(horse, damageSource));
             }
 
-            long spawnTime = MobHandler.getAndRemoveSpawnTime(horse);
-            if (createGrave(horse, damageSource, items, EnumGraveTypeByEntity.HORSE_GRAVES, spawnTime)) {
+            if (createGrave(horse, damageSource, items,
+                    EnumGraveTypeByEntity.HORSE_GRAVES,
+                    horse.getData(GSAttachments.TAMED_AT.get()))) {
                 // graves successfully created, discard all original items to prevent duplication
                 drops.forEach(Entity::discard);
             }

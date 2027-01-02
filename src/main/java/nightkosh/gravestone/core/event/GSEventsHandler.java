@@ -10,7 +10,6 @@ import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.npc.villager.Villager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.EventPriority;
@@ -18,7 +17,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -27,8 +25,8 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import nightkosh.gravestone.api.ModInfo;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSAdvancements;
+import nightkosh.gravestone.core.GSAttachments;
 import nightkosh.gravestone.core.GSCommands;
-import nightkosh.gravestone.core.MobHandler;
 import nightkosh.gravestone.core.config.GSConfigs;
 import nightkosh.gravestone.core.logger.GravesLogger;
 import nightkosh.gravestone.helper.AdvancementsHelper;
@@ -180,7 +178,7 @@ public class GSEventsHandler {
         if (event.getLevel() instanceof ServerLevel &&
                 event.getEntity() instanceof LivingEntity entity &&
                 isTamedPet(entity)) {
-            MobHandler.setMobSpawnTime(entity);
+            entity.getData(GSAttachments.TAMED_AT.get());
         }
     }
 
@@ -195,20 +193,9 @@ public class GSEventsHandler {
             long time = level.getGameTime();
             server.schedule(new TickTask(server.getTickCount(), () -> {
                 if (!event.isCanceled() && animal.isAlive() && isTamedPet(animal)) {
-                    MobHandler.recordTaming(animal, time);
+                    animal.setData(GSAttachments.TAMED_AT.get(), time);
                 }
             }));
-        }
-    }
-
-    @SubscribeEvent
-    public static void entityLeaveLevelEvent(EntityLeaveLevelEvent event) {
-        if (event.getLevel() instanceof ServerLevel &&
-                event.getEntity() instanceof LivingEntity entity &&
-                entity.getRemovalReason() != null &&
-                entity.getRemovalReason().shouldDestroy() &&
-                isTamedPet(entity)) {
-            MobHandler.removeSpawnTime(entity);
         }
     }
 
@@ -221,7 +208,6 @@ public class GSEventsHandler {
                 LOGGER.info("LevelEvent.Load event triggered");
             }
             var worldPath = serverLevel.getServer().getWorldPath(LevelResource.ROOT);
-            MobHandler.loadMobsSpawnTime(serverLevel, worldPath);
             GravesLogger.setWorldDirectory(worldPath);
         }
     }
