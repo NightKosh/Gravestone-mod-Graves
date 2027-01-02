@@ -1,0 +1,46 @@
+{
+  "itemGroup.gravestone": "Bia mộ",
+
+  "item.gravestone.chisel": "Đục khắc bia mộ",
+
+  "block.gravestone.grave_stone": "Bia mộ",
+  "block.gravestone.cross": "Thánh giá",
+  "block.gravestone.obelisk": "Bia tháp",
+  "block.gravestone.celtic_cross": "Thánh giá Celt",
+  "block.gravestone.grave_plate": "Tấm bia nằm ngang",
+  "block.gravestone.dog_grave_stone": "Bia mộ chó",
+  "block.gravestone.cat_grave_stone": "Bia mộ mèo",
+  "block.gravestone.horse_grave_stone": "Bia mộ ngựa",
+  "block.gravestone.villager_grave_stone": "Bia mộ dân làng",
+
+  "item.grave.age": "Đã sống",
+  "item.grave.days": "ngày",
+
+  "grave.cant_be_looted": "Bạn không thể lấy đồ trong ngôi mộ này!",
+
+  "gravestone.material.title": "Chất liệu:",
+
+  "gui.gravestone.take_all": "Lấy tất cả",
+  "gui.gravestone.chisel.title" : "Nhập nội dung mới cho bia mộ:",
+
+  "enchantment.gravestone.soulbound": "Gắn kết linh hồn",
+
+  "advancement.gravestone.press_f": "Nhấn F để tỏ lòng thành kính",
+  "advancement.gravestone.press_f.desc": "Đặt một bông hoa lên mộ.",
+  "advancement.gravestone.proper_burial": "An táng chu đáo",
+  "advancement.gravestone.proper_burial.desc": "Đặt một bia mộ.",
+  "advancement.gravestone.last_words": "Lời trăng trối",
+  "advancement.gravestone.last_words.desc": "Khắc một lời nhắn lên bia mộ.",
+  "advancement.gravestone.faithful_to_the_end": "Trung thành đến phút cuối",
+  "advancement.gravestone.faithful_to_the_end.desc": "Cún ngoan, chúng ta sẽ không bao giờ quên mi.",
+  "advancement.gravestone.dead_men_trade_no_emeralds": "Người chết không buôn ngọc lục bảo",
+  "advancement.gravestone.dead_men_trade_no_emeralds.desc": "Dân làng này sẽ không bao giờ bổ sung hàng nữa.",
+  "advancement.gravestone.tomb_raider": "Kẻ trộm mộ",
+  "advancement.gravestone.tomb_raider.desc": "Dùng xẻng lấy vật phẩm trong mộ.",
+  "advancement.gravestone.this_is_fine": "Mọi chuyện vẫn ổn",
+  "advancement.gravestone.this_is_fine.desc": "Không sao đâu, rồi mọi chuyện sẽ ổn thôi. Kể cả khi ở trong dung nham.",
+  "advancement.gravestone.void_insurance": "Bảo hiểm hư không",
+  "advancement.gravestone.void_insurance.desc": "Ngay cả hư không cũng để lại chút gì đó.",
+  "advancement.gravestone.soulbound": "Gắn kết linh hồn",
+  "advancement.gravestone.soulbound.desc": "Có những thứ vẫn theo bạn cả sau khi chết."
+}
