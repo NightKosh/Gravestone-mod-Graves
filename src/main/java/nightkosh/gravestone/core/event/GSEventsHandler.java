@@ -23,7 +23,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import nightkosh.gravestone.api.ModInfo;
-import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.core.GSAdvancements;
 import nightkosh.gravestone.core.GSCommands;
@@ -45,7 +44,7 @@ import static nightkosh.gravestone.ModGraveStone.LOGGER;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 @EventBusSubscriber(modid = ModInfo.ID)
-public class EventsHandler {
+public class GSEventsHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onGraveBreak(BreakBlockEvent event) {
